@@ -2,7 +2,7 @@
 
 Generated from live bundle data. Normative enum: `porto_data/schemas/kinds.schema.json`. Policy: [id.md](id.md).
 
-Identity is always concrete **`id`**. Graph, prices, and rules use **`id`**. `kind` on services and features is cross-provider grouping only. Products have no kind.
+Identity is always concrete **`id`**. Graph and prices use **`id`**. `kind` on services and features is cross-provider grouping only. Products have no kind.
 
 ## deutschepost
 
@@ -115,11 +115,9 @@ Identity is always concrete **`id`**. Graph, prices, and rules use **`id`**. `ki
 | `id` | services `kind` |
 |------|----------------|
 | `a_mail_plus` | `tracking` |
-| `zuschlag_dicke` | `thickness` |
 
 ### features
 
 | `id` | features `kind` |
 |------|----------------|
-| `brief_dicke_band` | `thickness` |
 | `sendungsnummer` | `tracking` |

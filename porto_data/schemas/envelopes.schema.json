@@ -83,7 +83,7 @@
           "items": {
             "$ref": "#/definitions/envelope_sheet"
           },
-          "description": "Document preparation options for this envelope: ISO 216 sheet size + fold that typically fits the face dimensions (carrier thickness and operator rules still apply)"
+          "description": "Document preparation options for this envelope: ISO 216 sheet size + fold that typically fits the face dimensions"
         },
         "notes": {
           "type": "string"

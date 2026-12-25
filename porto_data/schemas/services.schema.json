@@ -36,7 +36,7 @@
           "id": {
             "type": "string",
             "pattern": "^[a-z_]+$",
-            "description": "Concrete provider-scoped service id. Graph, prices, and rules use this — the only identifier."
+            "description": "Concrete provider-scoped service id. Graph and prices use this — the only identifier."
           },
           "kind": {
             "$ref": "kinds.schema.json#/definitions/service_kind",

@@ -66,10 +66,10 @@ Use **per-country or multi-zone** models when the official table is country- or 
 
 | Provider | Last checked (UTC) | Confidence | Notes |
 |----------|-------------------|------------|-------|
-| Deutsche Post | 2026-12-25 | verified | 2026 ladder plus 2027 prices, Midibrief, and format periods vs deutschepost.de |
+| Deutsche Post | 2026-12-25 | verified | 2026 ladder plus 2027 prices and Midibrief vs deutschepost.de |
 | Ukrposhta | 2026-12-25 | verified | **Letters only** — operator retail page still 24 / 72 / 55 UAH; 2027 ceiling is not a retail price |
 | La Poste | 2026-12-25 | verified | 2026 tables plus 2027 successor rows vs laposte.fr |
-| Swiss Post | 2026-12-25 | verified | 2027 standard, midi, large, international Großbrief, and closed thickness surcharge vs post.ch |
+| Swiss Post | 2026-12-25 | verified | 2027 standard, midi, large, and international Großbrief vs post.ch |
 
 ---
 

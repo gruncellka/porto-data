@@ -186,7 +186,6 @@ EXPECTED_SERVICES: dict[str, dict[ServiceKey, AmountPair]] = {
     },
     "swisspost": {
         ("a_mail_plus", None): (390, 410),
-        ("zuschlag_dicke", None): (200, None),
     },
     "laposte": {
         ("option_suivi", None): (50, 50),

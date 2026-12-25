@@ -14,21 +14,6 @@
       "supported_zones": [
         "domestic"
       ]
-    },
-    {
-      "id": "zuschlag_dicke",
-      "kind": "thickness",
-      "name": "Zuschlag Dicke",
-      "label": "Letter thickness surcharge (>2 cm up to 5 cm)",
-      "description": "Surcharge for domestic A/B letters thicker than 2 cm and up to 5 cm.",
-      "features": [
-        "brief_dicke_band"
-      ],
-      "supported_zones": [
-        "domestic"
-      ],
-      "effective_from": "2026-01-01",
-      "effective_to": "2027-01-01"
     }
   ]
 }

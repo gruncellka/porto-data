@@ -45,7 +45,7 @@ Ukrposhta: `lyst_standartnyi` and `dokument` are two product ids; filter by enve
 |-------|------------|
 | Catalog identity | concrete `id` |
 | Cross-provider intent (services/features) | `kind` |
-| graph, prices, rules, `services[].features[]` | concrete `id` |
+| graph, prices, `services[].features[]` | concrete `id` |
 | Carrier API | runtime wire codes (not a catalog field) |
 
 `kind` values must match `kinds.schema.json`. Extend the enum only with semver-major review.

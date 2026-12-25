@@ -1,4 +1,4 @@
-"""Branch coverage for ``scripts.validators.graph`` (prints, rules, marks, load errors)."""
+"""Branch coverage for ``scripts.validators.graph`` (prints, marks, load errors)."""
 
 import json
 from pathlib import Path
@@ -6,8 +6,6 @@ from pathlib import Path
 import pytest
 
 from scripts.validators.graph import (
-    PROVIDER_RULE_METRIC_THICKNESS,
-    RULE_KIND_BAND,
     GraphValidator,
     _envelope_validation_views,
     _print_analyze_mode,
@@ -141,14 +139,6 @@ def _minimal_extras(overrides: dict[str, dict] | None = None) -> dict[str, dict]
     if overrides:
         base.update(overrides)
     return base
-
-
-def _graph_with_rules_dep(graph: dict) -> dict:
-    out = dict(graph)
-    deps = dict(out["dependencies"])
-    deps["rules"] = {"file": "rules.json", "depends_on": []}
-    out["dependencies"] = deps
-    return out
 
 
 class TestGraphPrintModes:
@@ -317,71 +307,6 @@ class TestGraphMarksAndRules:
         v = GraphValidator(data_dir)
         v.validate_all()
         assert any("duplicate profile" in e.lower() for e in v.results["errors"])
-
-    def test_rules_unsupported_kind(self, tmp_path):
-        data_dir = tmp_path / "d"
-        rules = {
-            "file_type": "provider_rules",
-            "unit": {"thickness": "mm"},
-            "rules": [{"id": "r1", "kind": "other", "metric": "thickness"}],
-        }
-        docs = _minimal_extras({"rules.json": rules})
-        _write_bundle(data_dir, _graph_with_rules_dep(_base_graph(services=[])), docs)
-        v = GraphValidator(data_dir)
-        v.validate_all()
-        assert any("unsupported kind" in e for e in v.results["errors"])
-
-    def test_rules_thickness_band_min_ge_max(self, tmp_path):
-        data_dir = tmp_path / "d"
-        services = {
-            "file_type": "services",
-            "services": [
-                {
-                    "id": "svc_thick",
-                    "kind": "thickness",
-                    "name": "T",
-                    "label": "T",
-                    "description": "D",
-                    "features": ["brief_dicke_band"],
-                }
-            ],
-        }
-        rules = {
-            "file_type": "provider_rules",
-            "unit": {"thickness": "mm"},
-            "rules": [
-                {
-                    "id": "thick",
-                    "kind": RULE_KIND_BAND,
-                    "metric": PROVIDER_RULE_METRIC_THICKNESS,
-                    "product_ids": [],
-                    "service_id": "svc_thick",
-                    "min_exclusive": 50,
-                    "max_inclusive": 20,
-                }
-            ],
-        }
-        docs = _minimal_extras(
-            {
-                "services.json": services,
-                "prices/services.json": {
-                    "file_type": "service_prices",
-                    "unit": {"price": "cents", "currency": "EUR"},
-                    "service_prices": [
-                        {"service_id": "svc_thick", "price": [{"amount": 1}]},
-                    ],
-                },
-                "rules.json": rules,
-            },
-        )
-        _write_bundle(
-            data_dir,
-            _graph_with_rules_dep(_base_graph(services=["svc_thick"])),
-            docs,
-        )
-        v = GraphValidator(data_dir)
-        v.validate_all()
-        assert any("min_exclusive" in e for e in v.results["errors"])
 
 
 class TestGraphCircularDeps:

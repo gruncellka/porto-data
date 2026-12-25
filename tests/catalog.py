@@ -1,4 +1,4 @@
-"""Catalog lookups for dated price and format checks."""
+"""Catalog lookups for dated price checks."""
 
 from __future__ import annotations
 
@@ -73,16 +73,6 @@ def service_on(provider: str, service_id: str, on: date, zone: str | None = None
     return None
 
 
-def format_on(provider: str, product_id: str, zone: str, on: date) -> dict | None:
-    row = product(provider, product_id)
-    periods = [
-        period
-        for period in row.get("format") or []
-        if isinstance(period, dict) and zone in (period.get("zones") or [])
-    ]
-    return period_on(periods, on)
-
-
 def close_dates() -> tuple[date, ...]:
     found: set[date] = set()
     for provider in list_provider_ids():
@@ -95,11 +85,6 @@ def close_dates() -> tuple[date, ...]:
             end = _parse(row.get("effective_to"))
             if end is not None:
                 found.add(end)
-            for period in row.get("format") or []:
-                if isinstance(period, dict):
-                    end = _parse(period.get("effective_to"))
-                    if end is not None:
-                        found.add(end)
     return tuple(sorted(found))
 
 

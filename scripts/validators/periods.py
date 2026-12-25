@@ -1,4 +1,4 @@
-"""Half-open price and format periods."""
+"""Half-open price periods."""
 
 from __future__ import annotations
 
@@ -73,73 +73,6 @@ def _periods(rows: list[dict], *, label: str, errors: list[str]) -> None:
                     errors.append(f"{label} {key}: overlapping price periods")
 
 
-def _inside(
-    start: date | None,
-    end: date | None,
-    outer_start: date | None,
-    outer_end: date | None,
-) -> bool:
-    left = start or date.min
-    right = end or date.max
-    outer_left = outer_start or date.min
-    outer_right = outer_end or date.max
-    return outer_left <= left and right <= outer_right
-
-
-def _format_periods(
-    products: list[dict],
-    *,
-    label: str,
-    errors: list[str],
-    unit: dict | None = None,
-) -> None:
-    has_format = False
-    for product in products:
-        if not isinstance(product, dict):
-            continue
-        product_id = product.get("id")
-        product_zones = {zone for zone in product.get("zones") or [] if isinstance(zone, str)}
-        product_start = _parse(product.get("effective_from"))
-        product_end = _parse(product.get("effective_to"))
-        groups: dict[str, list[tuple[date | None, date | None]]] = {}
-        periods = product.get("format") or []
-        if periods:
-            has_format = True
-        for period in periods:
-            if not isinstance(period, dict):
-                continue
-            start = _parse(period.get("effective_from"))
-            end = _parse(period.get("effective_to"))
-            if period.get("effective_from") not in (None, "") and start is None:
-                errors.append(f"{label} {product_id}: effective_from is not a date")
-            if period.get("effective_to") not in (None, "") and end is None:
-                errors.append(f"{label} {product_id}: effective_to is not a date")
-            if start and end and end <= start:
-                errors.append(f"{label} {product_id}: effective_to must be after effective_from")
-            if not _inside(start, end, product_start, product_end):
-                errors.append(f"{label} {product_id}: format period outside product life")
-            for zone in period.get("zones") or []:
-                if not isinstance(zone, str):
-                    continue
-                if product_zones and zone not in product_zones:
-                    errors.append(
-                        f"{label} {product_id}: format zone {zone!r} not in product zones"
-                    )
-                groups.setdefault(zone, []).append((start, end))
-        for zone, spans in groups.items():
-            ordered = sorted(spans, key=lambda span: span[0] or date.min)
-            for index, (start, end) in enumerate(ordered):
-                for other_start, other_end in ordered[index + 1 :]:
-                    if _overlap(start, end, other_start, other_end):
-                        errors.append(f"{label} {product_id} {zone}: overlapping format periods")
-                if index + 1 < len(ordered):
-                    next_start = ordered[index + 1][0]
-                    if end is not None and next_start is not None and end < next_start:
-                        errors.append(f"{label} {product_id} {zone}: gap between format periods")
-    if has_format and (not isinstance(unit, dict) or unit.get("dimension") != "mm"):
-        errors.append(f"{label}: unit.dimension is required when format is present")
-
-
 def _overlap(
     start: date | None,
     end: date | None,
@@ -175,17 +108,6 @@ def validate_periods() -> int:
             _periods(
                 _load(services).get("service_prices") or [], label=f"{pid} service", errors=errors
             )
-        catalog = root / f"providers/{pid}/products.json"
-        if catalog.is_file():
-            doc = _load(catalog)
-            unit = doc.get("unit")
-            _format_periods(
-                doc.get("products") or [],
-                label=f"{pid} format",
-                errors=errors,
-                unit=unit if isinstance(unit, dict) else None,
-            )
-
     if errors:
         for error in errors:
             print(f"error: {error}")

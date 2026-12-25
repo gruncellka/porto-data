@@ -239,10 +239,10 @@ If a PR adds or restores layout or format fields that describe **addressing work
 
 ### 27) Cross-layer identifier misuse (blocking)
 
-If a PR uses **`kind`** (or other cross-provider tokens) in **`graph.json`**, **`prices/*.json`**, or **`rules.json`** keys/refs where catalog **`id`** is required — or conflates **`mark_profile`** ids / **zone** ids with **`kind`** without updating `docs/identity.md`:
+If a PR uses **`kind`** (or other cross-provider tokens) in **`graph.json`** or **`prices/*.json`** keys/refs where catalog **`id`** is required — or conflates **`mark_profile`** ids / **zone** ids with **`kind`** without updating `docs/identity.md`:
 
 - **Title:** `Wrong identifier layer in catalog wiring`
-- **Body:** `graph, prices, rules: catalog product_id / service_id only. kind is consumer intent on services/features. mark_profile and zone are separate namespaces. See docs/identity.md.`
+- **Body:** `graph and prices: catalog product_id / service_id only. kind is consumer intent on services/features. mark_profile and zone are separate namespaces. See docs/identity.md.`
 - **Labels:** `data`, `resolution`, `consistency`
 
 ### 28) New schema field without clear owning layer (non-blocking)

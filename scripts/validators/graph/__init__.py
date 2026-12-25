@@ -2,7 +2,7 @@
 
 Implementation is split under this package: ``validator`` (orchestrator),
 ``runner`` (CLI entry + printing), ``edges``, ``layouts``, ``services``,
-``execution_semantics``, ``marks_profiles``, ``provider_rules``, ``dependencies``,
+``execution_semantics``, ``marks_profiles``, ``dependencies``,
 ``units``, ``envelope_geometry``, ``constants``.
 """
 
@@ -13,8 +13,6 @@ from .constants import (
     EXPECTED_WEIGHT_UNIT,
     PRICE_KEY_PRODUCTS,
     PRICE_KEY_SERVICES,
-    PROVIDER_RULE_METRIC_THICKNESS,
-    RULE_KIND_BAND,
 )
 from .envelope_geometry import envelope_validation_views
 from .runner import (
@@ -34,8 +32,6 @@ __all__ = [
     "PRICE_KEY_PRODUCTS",
     "PRICE_KEY_SERVICES",
     "EXPECTED_WEIGHT_UNIT",
-    "RULE_KIND_BAND",
-    "PROVIDER_RULE_METRIC_THICKNESS",
     "GraphValidator",
     "_envelope_validation_views",
     "_print_analyze_mode",

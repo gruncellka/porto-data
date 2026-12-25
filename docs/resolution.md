@@ -1,8 +1,8 @@
 # Product resolution
 
-Catalog **`product.id`** is selected from provider context, destination zone, weight, optional envelope filter, optional shipment dimensions, provider date, and optional explicit product pin. There is no cross-provider product size taxonomy — see [id.md](id.md).
+Catalog **`product.id`** is selected from provider context, destination zone, weight, optional envelope filter, provider date, and optional explicit product pin. There is no cross-provider product size taxonomy — see [id.md](id.md).
 
-The product `id` stays stable when only physical limits change. Dated `format` periods carry pack thickness. Face fit is `envelope_ids`. Weight is `weights.json` plus graph tiers and dated prices. `graph.json` lists possible edges and has no dates.
+The product `id` stays stable when only physical limits change. Face fit is `envelope_ids`. Weight is `weights.json` plus graph tiers and dated prices. `graph.json` lists possible edges and has no dates.
 
 ## Inputs
 
@@ -11,9 +11,8 @@ The product `id` stays stable when only physical limits change. Dated `format` p
 | `provider` | Operator id (`deutschepost`, `ukrposhta`, `laposte`, `swisspost`, …) |
 | `zone` | Resolved from destination country |
 | `weight` | Shipment weight (unit from `graph.unit.weight` / `weights.json`) → `weight_tier` |
-| `as_of` | Provider date. Selects product life, format period, and price period. |
+| `as_of` | Provider date. Selects product life and price period. |
 | `envelope_id` | Optional physical fit filter on `envelope_ids[]`. Absent = no constraint. Present = drop incompatible products. Never selects among remaining rows. Empty `envelope_ids[]` currently matches any envelope. |
-| `dimensions` | Optional shipment size. Thickness is checked against the format period for that date and zone. Face fit uses `envelope_ids`. Weight uses graph tiers and dated prices. |
 | `product_id` | Optional explicit pin to catalog `products.id` |
 | `services[]` | Optional requested service **kinds** (intent). Never catalog ids. |
 | `service_ids[]` | Optional pins to catalog `services.id` among options for those kinds |
@@ -23,20 +22,19 @@ The product `id` stays stable when only physical limits change. Dated `format` p
 1. Keep products whose life contains the provider date.
 2. Filter rows whose `zones` contains the target zone. `zones` lists possible zones over the product life, not the zones still sold on every date.
 3. When `envelope_id` is present, keep rows whose `envelope_ids[]` includes it (filter only).
-4. When `product_id` is pinned, select that row (must still match date, zone, envelope filter, format, and graph).
+4. When `product_id` is pinned, select that row (must still match date, zone, envelope filter, and graph).
 5. Resolve `weight_tier` from `weights.json` for the given `weight`.
 6. Intersect with undated `graph.json` → `edges.products[product_id].zones` and `edges.products[product_id].weight_tiers`. Covering heavier tiers stay possible.
-7. When the product declares `format`, pick the period for that zone and date. Drop the product when supplied thickness sits outside that period.
-8. Keep the product only when a price period for that `product_id` × `zone` × covering `weight_tier` contains the date.
-9. If exactly one product remains, use that `product.id`.
-10. If multiple products remain, apply provider-specific disambiguation below. Ambiguity is a valid result.
-11. Price lookup uses catalog `product_id` × `zone` × `weight_tier` in `prices/products.json`.
-12. **Delivery hint:** pick the `products.delivery[]` entry whose `zones` contains the shipment `zone`; join with `markets[CC].working_days` from `providers.json` → `country` (see below).
-13. **Wire code (online purchase only):** when `execution.json` exists, `execution.wire` selects the active **`edges.wire`** channel; then `graph.edges.wire[wire][product_id][zone_id]` — optional `services[service_id]` override when `strategy` is `service` (Deutsche Post Internetmarke). See [Wire resolution](#wire-resolution) below.
+7. Keep the product only when a price period for that `product_id` × `zone` × covering `weight_tier` contains the date.
+8. If exactly one product remains, use that `product.id`.
+9. If multiple products remain, apply provider-specific disambiguation below. Ambiguity is a valid result.
+10. Price lookup uses catalog `product_id` × `zone` × `weight_tier` in `prices/products.json`.
+11. **Delivery hint:** pick the `products.delivery[]` entry whose `zones` contains the shipment `zone`; join with `markets[CC].working_days` from `providers.json` → `country` (see below).
+12. **Wire code (online purchase only):** when `execution.json` exists, `execution.wire` selects the active **`edges.wire`** channel; then `graph.edges.wire[wire][product_id][zone_id]` — optional `services[service_id]` override when `strategy` is `service` (Deutsche Post Internetmarke). See [Wire resolution](#wire-resolution) below.
 
-When step 10 still leaves multiple products, apply the provider-specific rules below (or an explicit user/operator hint). The bundle does not encode speed class or registered tier as separate product kinds.
+When step 9 still leaves multiple products, apply the provider-specific rules below (or an explicit user/operator hint). The bundle does not encode speed class or registered tier as separate product kinds.
 
-Cross-file refs (graph, prices, rules) always use catalog **`id`**, never `kind`. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+Cross-file refs (graph, prices) always use catalog **`id`**, never `kind`. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Delivery hints (operator SLA, zone-scoped)
 
@@ -85,7 +83,7 @@ When multiple products share the same `(zone, weight_tier)` after graph filterin
 | **Ukrposhta** standard vs document | zone (`dokument` is domestic-only) | envelope filter / explicit `product.id` |
 | **Else** | explicit catalog **`product.id`** or user preference | — |
 
-CI rejects twins that share the same resolution fingerprint (`delivery` sig per zone, `indemnity.tier`, `included_features`, `tracking`, `format`) for the same graph edge key. A product may stay open after one zone loses its format and price.
+CI rejects twins that share the same resolution fingerprint (`delivery` sig per zone, `indemnity.tier`, `included_features`, `tracking`, dates, graph weight tiers) for the same graph edge key. A product may stay open after one zone loses its price.
 
 ## Known ambiguous cases
 

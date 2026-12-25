@@ -6,16 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- 2027 successor prices and dated format periods for Deutsche Post, La Poste, and Swiss Post, including midibrief and Großbrief `W1000`. Ukrposhta retail prices stay open.
+- 2027 successor prices for Deutsche Post, La Poste, and Swiss Post, including midibrief and Großbrief `W1000`. Ukrposhta retail prices stay open.
 - Catalog price snapshots and clock tests for 2026-12-31 and 2027-01-01.
 
 ### Changed
 
-- Product ids stay stable. Half-open provider dates on product, format, and price decide availability. Graph edges stay undated. `unit.dimension` is required when a product declares `format`.
-- Swiss Post `W0100`, `zuschlag_dicke`, and international Maxibrief end on 2027-01-01. The thickness service and rule now carry that end date.
+- Product ids stay stable. Half-open provider dates on product and price decide availability. Graph edges stay undated.
+- Swiss Post `W0100` and international Maxibrief end on 2027-01-01.
 - Deutsche Post Großbrief keeps `B4`. Matrix docs match `envelope_ids`. Midibrief International Internetmarke codes are `10051` / `11056`. International Großbrief codes move to `10071` / `11076` on 2027-01-01, so those wire rows are dated.
-- Swiss domestic A/B letters keep format thickness 50 mm through 2026-12-31 so the thickness surcharge can attach. From 2027-01-01 the format max returns to 20 mm.
-- Product `format` keeps dated thickness only. Face size stays on `envelope_ids`. Weight stays on graph tiers, `weights.json`, and dated prices. Product `weight_tier` is gone.
+- Product `format` thickness and Swiss `zuschlag_dicke` leave the catalog. Envelope face stays on `envelope_ids`. Weight stays on graph tiers, `weights.json`, and dated prices. Product `weight_tier` is gone.
+- Unused `rules.json` schema, validator, and loader helpers leave with the thickness surcharge.
 
 ### Docs
 

@@ -19,7 +19,7 @@ Registry keys, `PROVIDER_IDS_ORDER`, and `mappings.json` follow this order. Extr
 - `porto_data/policy/` — shared policy JSON (`jurisdictions.json`, `restrictions.json`, **`markets.json`**).
 - `porto_data/formats/` — shared envelope catalog, print layouts, and address forms (`envelopes.json`, `layouts.json`, **`addresses.json`**).
 - `porto_data/providers.json` — provider id registry (**no `vat`** — fiscal defaults live in **`markets.json`**).
-- `porto_data/providers/<provider_id>/` — per-operator JSON (`products`, `services`, `prices`, `zones`, `weights.json`, **`graph.json`**, `features.json`, optional **`execution.json`** (execution manifest when an adapter ships), optional `rules.json`, …).
+- `porto_data/providers/<provider_id>/` — per-operator JSON (`products`, `services`, `prices`, `zones`, `weights.json`, **`graph.json`**, `features.json`, optional **`execution.json`** (execution manifest when an adapter ships), …).
 - `porto_data/schemas/` — JSON Schema (including `kinds.schema.json`, `markets.schema.json`).
 - `porto_data/mappings.json` — which logical entities exist for each provider (paths are authoritative for tooling).
 - `porto_data/metadata.json` — **generated** (checksums, manifest). Regenerate with `make metadata` / `porto metadata`; do not edit by hand.
@@ -102,7 +102,7 @@ CI (`.github/workflows/validation.yml`) must run the same chain; include **`vali
 ## Domain tokens (high level)
 
 - **`kind`** — cross-provider grouping on services/features; enum in `kinds.schema.json`. Products have no `kind`.
-- **Catalog `id`** — operator catalog key; used in graph, prices, rules.
+- **Catalog `id`** — operator catalog key; used in graph and prices.
 - **Currency:** `row.currency` → file `unit.currency` → `markets[country].currency`; intl overrides → `markets[country].international_currency`.
 - Country codes: **ISO 3166-1 alpha-2** where used.
 - Jurisdiction blocs: **`EU`**, **`UN`** in `jurisdictions.json`; legal restriction `jurisdictions` map keys use **`EU`**, **`CH`**, **`UA`**.

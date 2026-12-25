@@ -106,17 +106,6 @@
       "file": "marks.json",
       "depends_on": [],
       "description": "Franking mark profiles and dimensions"
-    },
-    "rules": {
-      "file": "rules.json",
-      "depends_on": [
-        "graph.json",
-        "products.json",
-        "services.json",
-        "zones.json",
-        "prices/services.json"
-      ],
-      "description": "Conditional letter surcharges and policies"
     }
   },
   "services": [

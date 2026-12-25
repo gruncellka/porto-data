@@ -3,7 +3,6 @@
 from datetime import date
 
 from scripts.validators.periods import (
-    _format_periods,
     _load,
     _overlap,
     _parse,
@@ -80,86 +79,6 @@ def test_validate_periods_reports_missing_timezone_and_files(tmp_path, monkeypat
     monkeypatch.setattr("scripts.validators.periods.get_project_root", lambda: root)
     monkeypatch.setattr("scripts.validators.periods.list_provider_ids", lambda: ["acme"])
     assert validate_periods() == 1
-
-
-def test_format_period_helpers_reject_bad_rows() -> None:
-    errors: list[str] = []
-    _format_periods(
-        [
-            "nope",
-            {
-                "id": "p",
-                "format": [
-                    "skip",
-                    {
-                        "zones": ["domestic", 1],
-                        "effective_from": "bad",
-                        "effective_to": "also",
-                    },
-                    {
-                        "zones": ["domestic"],
-                        "effective_from": "2027-01-02",
-                        "effective_to": "2027-01-01",
-                    },
-                    {
-                        "zones": ["domestic"],
-                        "effective_from": "2026-01-01",
-                        "effective_to": "2027-01-01",
-                    },
-                    {
-                        "zones": ["domestic"],
-                        "effective_from": "2026-06-01",
-                        "effective_to": None,
-                    },
-                ],
-            },
-        ],
-        label="acme format",
-        errors=errors,
-        unit={"dimension": "mm"},
-    )
-    assert any("effective_from is not a date" in error for error in errors)
-    assert any("effective_to is not a date" in error for error in errors)
-    assert any("effective_to must be after effective_from" in error for error in errors)
-    assert any("overlapping format periods" in error for error in errors)
-
-
-def test_format_rejects_zone_life_gap_and_unit() -> None:
-    errors: list[str] = []
-    _format_periods(
-        [
-            {
-                "id": "p",
-                "zones": ["domestic"],
-                "effective_from": "2026-01-01",
-                "effective_to": "2028-01-01",
-                "format": [
-                    {
-                        "zones": ["world"],
-                        "effective_from": "2025-01-01",
-                        "effective_to": "2026-06-01",
-                    },
-                    {
-                        "zones": ["domestic"],
-                        "effective_from": "2026-01-01",
-                        "effective_to": "2026-06-01",
-                    },
-                    {
-                        "zones": ["domestic"],
-                        "effective_from": "2026-07-01",
-                        "effective_to": None,
-                    },
-                ],
-            }
-        ],
-        label="acme format",
-        errors=errors,
-        unit={},
-    )
-    assert any("not in product zones" in error for error in errors)
-    assert any("outside product life" in error for error in errors)
-    assert any("gap between format periods" in error for error in errors)
-    assert any("unit.dimension is required" in error for error in errors)
 
 
 def test_timezone_lookup_shapes() -> None:

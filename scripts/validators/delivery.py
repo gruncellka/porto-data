@@ -80,7 +80,11 @@ def _delivery_zone_signature(product: dict[str, Any], zone: str) -> tuple[Any, .
     return None
 
 
-def _resolution_fingerprint(product: dict[str, Any], zone: str) -> tuple[Any, ...]:
+def _resolution_fingerprint(
+    product: dict[str, Any],
+    zone: str,
+    weight_tiers: frozenset[str],
+) -> tuple[Any, ...]:
     indemnity = product.get("indemnity")
     tier: str | None = None
     if isinstance(indemnity, dict) and isinstance(indemnity.get("tier"), str):
@@ -95,42 +99,16 @@ def _resolution_fingerprint(product: dict[str, Any], zone: str) -> tuple[Any, ..
         envelope_key = frozenset(str(x) for x in envelopes if isinstance(x, str))
     else:
         envelope_key = frozenset()
-    format_key = _format_zone_signature(product, zone)
     return (
         _delivery_zone_signature(product, zone),
         tier,
         features_key,
         product.get("tracking"),
         envelope_key,
-        format_key,
+        product.get("effective_from"),
+        product.get("effective_to"),
+        weight_tiers,
     )
-
-
-def _format_zone_signature(product: dict[str, Any], zone: str) -> tuple[Any, ...]:
-    periods = product.get("format")
-    if not isinstance(periods, list):
-        return ()
-    rows: list[tuple[Any, ...]] = []
-    for period in periods:
-        if not isinstance(period, dict):
-            continue
-        zones = period.get("zones")
-        if not isinstance(zones, list) or zone not in zones:
-            continue
-        rows.append(
-            (
-                period.get("effective_from"),
-                period.get("effective_to"),
-                _bound_tuple(period.get("thickness")),
-            )
-        )
-    return tuple(rows)
-
-
-def _bound_tuple(value: object) -> tuple[Any, Any] | None:
-    if not isinstance(value, dict):
-        return None
-    return (value.get("min"), value.get("max"))
 
 
 def _validate_included_features(
@@ -389,7 +367,14 @@ def _validate_twin_disambiguation(
         fingerprints: dict[tuple[Any, ...], list[str]] = {}
         for pid in unique_ids:
             product = products_by_id[pid]
-            fp = _resolution_fingerprint(product, zone)
+            edge = graph_edges.get(pid) or {}
+            tiers_raw = edge.get("weight_tiers")
+            weight_tiers = (
+                frozenset(str(item) for item in tiers_raw if isinstance(item, str))
+                if isinstance(tiers_raw, list)
+                else frozenset()
+            )
+            fp = _resolution_fingerprint(product, zone, weight_tiers)
             fingerprints.setdefault(fp, []).append(pid)
         for fp, pids in fingerprints.items():
             if len(pids) < 2:
@@ -397,7 +382,7 @@ def _validate_twin_disambiguation(
             errors.append(
                 f"providers/{provider}: products {pids} share "
                 f"zone={zone!r}, weight_tier={tier!r} and identical resolution fingerprint "
-                f"{fp!r}; distinguish via envelope_ids, delivery[], indemnity.tier, included_features, or tracking"
+                f"{fp!r}; distinguish via envelope_ids, delivery[], indemnity.tier, included_features, tracking, dates, or weight tiers"
             )
 
 

@@ -10,7 +10,7 @@ graph         → allowed weight_tiers for the product
 weights.json  → weight bound (tier → grams)
 ```
 
-No absolute packaging mm bands duplicated beside `envelope_ids`. Dated `format` periods carry pack thickness only.
+No absolute packaging mm bands duplicated beside `envelope_ids`. Face fit stays on `envelope_ids`.
 
 ## How data is linked
 

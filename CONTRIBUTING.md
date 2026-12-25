@@ -36,7 +36,6 @@ Cross-file structure lives in each provider’s **`graph.json`**. Locate entitie
 | ------- | ---- |
 | Weight bracket file | `weights.json` (`file_type`: `weights`) |
 | Single tier field | `weight_tier` |
-| Conditional rules file | `rules.json` (`file_type`: `provider_rules`) |
 | Address forms | `formats/addresses.json` (`file_type`: `addresses`) — [docs/formats.md](docs/formats.md) |
 | Wire channel | `graph.edges.wire` / `execution.json` `wire` |
 | Billing / execution tokens | `execution.json` `billing[]` / `execution[]` (`wallet`, `mark`) |
@@ -49,7 +48,7 @@ Cross-file structure lives in each provider’s **`graph.json`**. Locate entitie
 ### Reference direction (frozen)
 
 1. **Lookup dimensions** → destination, weight, optional envelope, optional product `id`, optional service `id` or `kind`. Envelope membership: [docs/matrix.md](docs/matrix.md).
-2. **graph.json, prices, rules** → concrete **`id`** only (never `kind`).
+2. **graph.json and prices** → concrete **`id`** only (never `kind`).
 3. **Wire / checkout codes** → runtime / `graph.edges.wire` only (not a field on product or service rows).
 4. **`kind` on services/features** → cross-provider grouping only. Products have no `kind`. See [docs/id.md](docs/id.md).
 5. **`services[].features`** → each entry is a `features.json` `id`.

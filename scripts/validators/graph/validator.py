@@ -48,7 +48,6 @@ from .layouts import (
 )
 from .mark_edges import run_validate_mark_edges
 from .marks_profiles import run_validate_marks_profiles
-from .provider_rules import run_validate_provider_rules
 from .services import run_validate_graph_services
 from .units import run_validate_units
 from .wire_edges import (
@@ -119,7 +118,6 @@ class GraphValidator:
         self.services: dict[str, Any] | None = None
         self.product_prices_doc: dict[str, Any] | None = None
         self.service_prices_doc: dict[str, Any] | None = None
-        self.provider_rules_doc: dict[str, Any] | None = None
         self.envelopes: dict[str, Any] | None = None
         self.envelope_layouts: dict[str, Any] | None = None
         self.marks: dict[str, Any] | None = None
@@ -163,11 +161,6 @@ class GraphValidator:
             self.features = load_json(features_path) if features_path.is_file() else None
             execution_path = self.provider_dir / EXECUTION_FILE
             self.execution = load_json(execution_path) if execution_path.is_file() else None
-            rules_path = self.provider_dir / "rules.json"
-            if rules_path.is_file():
-                self.provider_rules_doc = load_json(rules_path)
-            else:
-                self.provider_rules_doc = None
             self._load_market_for_provider()
         except FileNotFoundError as e:
             self.results["errors"].append(f"Missing file: {str(e)}")
@@ -317,17 +310,6 @@ class GraphValidator:
             zones=self.zones,
         )
 
-    def validate_provider_rules(self) -> None:
-        """Validate providers/<id>/rules.json when present (refs products, zones, services, prices)."""
-        run_validate_provider_rules(
-            self.results,
-            graph=self.graph,
-            doc=self.provider_rules_doc,
-            product_dict=self.product_dict,
-            service_prices=self.service_prices,
-            services=self.services,
-        )
-
     def validate_dependencies(self) -> None:
         """Validate dependencies section."""
         if self.graph is None:
@@ -435,7 +417,6 @@ class GraphValidator:
         self.validate_mark_edges()
         self.validate_wire_edges()
         self.validate_execution_manifest()
-        self.validate_provider_rules()
         self.validate_dependencies()
         self.validate_units()
         self.validate_envelope_layout_references()

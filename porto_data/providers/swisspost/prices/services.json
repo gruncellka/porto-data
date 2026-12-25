@@ -20,16 +20,6 @@
           "effective_to": null
         }
       ]
-    },
-    {
-      "service_id": "zuschlag_dicke",
-      "price": [
-        {
-          "amount": 200,
-          "effective_from": "2026-01-01",
-          "effective_to": "2027-01-01"
-        }
-      ]
     }
   ]
 }

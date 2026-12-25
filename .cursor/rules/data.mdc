@@ -22,7 +22,7 @@ Runtime             →  mark bytes, tracking (not here)
 
 1. One identifier, one job — products have concrete `id` only; no `kind` or size-bucket taxonomy.
 2. Facts vs normalization vs workflow — workflow stays outside this package.
-3. Catalog `id` in graph/prices/rules; `kind` on services/features for cross-operator intent only.
+3. Catalog `id` in graph and prices; `kind` on services/features for cross-operator intent only.
 4. `execution.json` ≠ wire tables; `graph.edges.wire` holds checkout codes.
 5. Layouts: shared/jurisdiction-standard **window** facts + `standard` only; mark **size** / **placement** on `marks.json`; address forms in `formats/addresses.json` (place field **`locality`**).
 6. Validators enforce philosophy — not prose alone.

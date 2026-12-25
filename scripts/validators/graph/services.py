@@ -9,7 +9,7 @@ from scripts.validators.base import ValidationResults
 
 
 def service_ids_set(services: dict[str, Any] | None) -> set[str]:
-    """Native ``services[].id`` strings valid in graph/prices/rules."""
+    """Native ``services[].id`` strings valid in graph and prices."""
     if not services:
         return set()
     return {
