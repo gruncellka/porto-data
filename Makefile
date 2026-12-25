@@ -1,5 +1,5 @@
 .PHONY: . help venv install-hooks
-.PHONY: schema mappings markets addresses kinds delivery graph
+.PHONY: schema mappings markets addresses kinds delivery graph periods
 .PHONY: format lint types test test-cov metadata validate quality artifact
 
 # Prefer Python 3.13+ (project requires >=3.13). Override in CI: PYTHON3=python
@@ -35,6 +35,7 @@ help:
 	@echo "  make kinds         - service/feature kinds (+ docs/kinds.md freshness)"
 	@echo "  make delivery      - zone delivery SLAs"
 	@echo "  make graph         - provider graph.json"
+	@echo "  make periods      - half-open price periods"
 	@echo "  make metadata      - regenerate metadata.json (CHECK=1 to verify committed copy)"
 	@echo ""
 	@echo "Quality:"
@@ -70,7 +71,7 @@ install-hooks: venv
 		echo "✓ Pre-commit hooks installed"; \
 	fi
 
-validate: venv schema mappings markets addresses kinds delivery graph
+validate: venv schema mappings markets addresses kinds delivery graph periods
 
 schema: venv
 	@. $(VENV)/bin/activate && PYTHONPATH=. python -m cli.main validate --type schema
@@ -96,6 +97,9 @@ kinds: venv
 
 delivery: venv
 	@. $(VENV)/bin/activate && PYTHONPATH=. python -m cli.main validate --type delivery
+
+periods: venv
+	@. $(VENV)/bin/activate && PYTHONPATH=. python -c "from scripts.validators.periods import validate_periods; raise SystemExit(validate_periods())"
 
 graph: venv
 	@. $(VENV)/bin/activate && PYTHONPATH=. python -m cli.main validate --type graph

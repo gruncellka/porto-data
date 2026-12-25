@@ -4,9 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+Not tagged and not published. A second price period is not readable by SDK 0.2.0.
+
+### Added
+
+- 2027 successor price rows for Deutsche Post, La Poste, and Swiss Post where the weight band stays the same. Ukrposhta retail prices stay open. The 2027 ceiling is not a retail price.
+- Deutsche Post `midibrief` from 2027-01-01 at 380. Großbrief `W1000` and national Maxibrief `W2000` from that date. Dated product format periods, including thickness.
+- Swiss Post `a_post_midibrief` and `b_post_midibrief` from 2027-01-01. International Großbrief `W1000`.
+- Swiss Post international Großbrief 1–100 g prices on `W0020`, `W0050`, and `W0100`.
+- Catalog tests that check every product and service price row on 2026-12-31 and 2027-01-01.
+- Catalog clock tests that turn a provider-zone instant into the date that selects price, format, and product life.
+
+### Changed
+
+- Price and product dates are half-open provider dates. A regulatory period is not copied onto `effective_to`.
+- Graph edges stay undated. Product dates, format periods, and price periods decide availability.
+- Product `id` stays stable when only physical limits change. Dated `format` periods carry those limits.
+- `unit.dimension` is required when any product declares `format`.
+- Swiss Post standard `W0100` and `zuschlag_dicke` end on 2027-01-01. `maxibrief_ausland` and international Maxibrief prices end on that date.
+
 ### Docs
 
 - Clearance hub: DE Frankierzone 74×40 verified; IM sizes measured; clearance omitted; no catalog invent.
+- Resolution contract: provider date selects product life, format period, and price. Graph stays possible edges.
+- Drop repeated date-interval wording from schemas and tariff notes.
 
 ## [0.7.0] - 2026-08-28
 

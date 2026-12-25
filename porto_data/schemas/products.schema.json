@@ -22,7 +22,6 @@
     },
     "unit": {
       "type": "object",
-      "description": "Product-level units: weight only. Envelope formats: envelope_ids reference formats/envelopes.json; print layout via formats/layouts.json by jurisdiction.",
       "required": [
         "weight"
       ],
@@ -30,6 +29,10 @@
         "weight": {
           "type": "string",
           "const": "g"
+        },
+        "dimension": {
+          "type": "string",
+          "const": "mm"
         }
       },
       "additionalProperties": false
@@ -106,16 +109,14 @@
               "string",
               "null"
             ],
-            "format": "date",
-            "description": "Catalog baseline for this product row (e.g. 2026-01-01); not a claim about carrier real-world introduction."
+            "format": "date"
           },
           "effective_to": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date",
-            "description": "Null while modeled; set when the product row is retired in the bundle."
+            "format": "date"
           },
           "mark_type": {
             "type": "string",
@@ -158,6 +159,13 @@
           "indemnity": {
             "$ref": "#/definitions/indemnity",
             "description": "Operator-stated loss/damage indemnity cap when the product tier defines one."
+          },
+          "format": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/definitions/format_period"
+            }
           }
         },
         "additionalProperties": false,
@@ -189,6 +197,70 @@
     }
   },
   "definitions": {
+    "bound": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "format_period": {
+      "type": "object",
+      "required": [
+        "zones",
+        "effective_from",
+        "effective_to"
+      ],
+      "properties": {
+        "zones": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        },
+        "length": {
+          "$ref": "#/definitions/bound"
+        },
+        "width": {
+          "$ref": "#/definitions/bound"
+        },
+        "thickness": {
+          "$ref": "#/definitions/bound"
+        },
+        "weight": {
+          "$ref": "#/definitions/bound"
+        },
+        "length_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum length divided by width."
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
     "indemnity_max": {
       "type": "object",
       "required": [
@@ -332,5 +404,32 @@
       ]
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "products": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "required": [
+                "format"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "required": [
+              "weight",
+              "dimension"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

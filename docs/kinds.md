@@ -14,6 +14,7 @@ Identity is always concrete **`id`**. Graph, prices, and rules use **`id`**. `ki
 | `kompaktbrief` |
 | `maxibrief` |
 | `maxibrief_ausland` |
+| `midibrief` |
 | `standardbrief` |
 
 ### services
@@ -100,8 +101,10 @@ Identity is always concrete **`id`**. Graph, prices, and rules use **`id`**. `ki
 | `id` |
 |------|
 | `a_post_grossbrief` |
+| `a_post_midibrief` |
 | `a_post_standardbrief` |
 | `b_post_grossbrief` |
+| `b_post_midibrief` |
 | `b_post_standardbrief` |
 | `international_grossbrief` |
 | `international_maxibrief` |

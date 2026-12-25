@@ -14,6 +14,11 @@
         {
           "amount": 152,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 167,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -26,6 +31,11 @@
         {
           "amount": 310,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 334,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -38,6 +48,11 @@
         {
           "amount": 524,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 576,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -50,6 +65,11 @@
         {
           "amount": 741,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 798,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -62,6 +82,11 @@
         {
           "amount": 929,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1013,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -74,6 +99,11 @@
         {
           "amount": 1114,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1226,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -86,6 +116,11 @@
         {
           "amount": 202,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 217,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -98,6 +133,11 @@
         {
           "amount": 505,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 525,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -110,6 +150,11 @@
         {
           "amount": 505,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 525,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -122,6 +167,11 @@
         {
           "amount": 505,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 525,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -134,6 +184,11 @@
         {
           "amount": 360,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 384,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -146,6 +201,11 @@
         {
           "amount": 765,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 805,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -158,6 +218,11 @@
         {
           "amount": 765,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 805,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -170,6 +235,11 @@
         {
           "amount": 765,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 805,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -182,6 +252,11 @@
         {
           "amount": 574,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 626,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -194,6 +269,11 @@
         {
           "amount": 1445,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1535,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -206,6 +286,11 @@
         {
           "amount": 1445,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1535,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -218,6 +303,11 @@
         {
           "amount": 1445,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1535,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -230,6 +320,11 @@
         {
           "amount": 791,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 848,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -242,6 +337,11 @@
         {
           "amount": 1940,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2080,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -254,6 +354,11 @@
         {
           "amount": 1940,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2080,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -266,6 +371,11 @@
         {
           "amount": 1940,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2080,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -278,6 +388,11 @@
         {
           "amount": 979,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1063,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -290,6 +405,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3450,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -302,6 +422,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3450,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -314,6 +439,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3450,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -326,6 +456,11 @@
         {
           "amount": 1164,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1276,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -338,6 +473,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -350,6 +490,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -362,6 +507,11 @@
         {
           "amount": 3450,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -374,6 +524,11 @@
         {
           "amount": 347,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 367,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -386,6 +541,11 @@
         {
           "amount": 457,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 506,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -398,6 +558,11 @@
         {
           "amount": 578,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 659,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -410,6 +575,11 @@
         {
           "amount": 810,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 879,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -422,6 +592,11 @@
         {
           "amount": 1035,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1059,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -434,6 +609,11 @@
         {
           "amount": 1201,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1259,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -446,6 +626,11 @@
         {
           "amount": 611,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 647,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -458,6 +643,11 @@
         {
           "amount": 698,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 738,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -470,6 +660,11 @@
         {
           "amount": 788,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 834,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -482,6 +677,11 @@
         {
           "amount": 963,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1019,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -494,6 +694,11 @@
         {
           "amount": 1132,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1197,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -506,6 +711,11 @@
         {
           "amount": 1302,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1377,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -518,6 +728,11 @@
         {
           "amount": 1542,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1631,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -530,6 +745,11 @@
         {
           "amount": 729,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 772,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -542,6 +762,11 @@
         {
           "amount": 807,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 854,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -554,6 +779,11 @@
         {
           "amount": 897,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 942,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -566,6 +796,11 @@
         {
           "amount": 1073,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1135,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -578,6 +813,11 @@
         {
           "amount": 1235,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1307,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -590,6 +830,11 @@
         {
           "amount": 1411,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1492,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -602,6 +847,11 @@
         {
           "amount": 1648,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1744,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -614,6 +864,11 @@
         {
           "amount": 897,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 949,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -626,6 +881,11 @@
         {
           "amount": 967,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1023,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -638,6 +898,11 @@
         {
           "amount": 1054,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1115,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -650,6 +915,11 @@
         {
           "amount": 1242,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1314,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -662,6 +932,11 @@
         {
           "amount": 1390,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1471,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -674,6 +949,11 @@
         {
           "amount": 1565,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1656,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -686,6 +966,11 @@
         {
           "amount": 1818,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1924,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -698,6 +983,11 @@
         {
           "amount": 720,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 750,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -710,6 +1000,11 @@
         {
           "amount": 720,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 750,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -722,6 +1017,11 @@
         {
           "amount": 720,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 750,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -734,6 +1034,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -746,6 +1051,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -758,6 +1068,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -770,6 +1085,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -782,6 +1102,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -794,6 +1119,11 @@
         {
           "amount": 980,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1030,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -806,6 +1136,11 @@
         {
           "amount": 1660,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1760,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -818,6 +1153,11 @@
         {
           "amount": 1660,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1760,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -830,6 +1170,11 @@
         {
           "amount": 1660,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 1760,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -842,6 +1187,11 @@
         {
           "amount": 2155,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2305,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -854,6 +1204,11 @@
         {
           "amount": 2155,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2305,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -866,6 +1221,11 @@
         {
           "amount": 2155,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 2305,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -878,6 +1238,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3675,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -890,6 +1255,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3675,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -902,6 +1272,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 3675,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -914,6 +1289,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4905,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -926,6 +1306,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4905,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -938,6 +1323,11 @@
         {
           "amount": 3665,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 4905,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]

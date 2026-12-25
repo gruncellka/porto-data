@@ -6,9 +6,14 @@ import json
 from unittest.mock import patch
 
 import scripts.data_files as data_files
-from scripts.validators.delivery import validate_delivery
+from scripts.validators.delivery import _format_zone_signature, validate_delivery
 
 _WORKING_DAYS = {"weekdays": "mon_sat", "exclude_public_holidays": True}
+
+
+def test_format_zone_signature_skips_bad_periods() -> None:
+    assert _format_zone_signature({}, "domestic") == ()
+    assert _format_zone_signature({"format": ["skip", {"zones": ["world"]}]}, "domestic") == ()
 
 
 def _delivery_domestic_next() -> list[dict]:
@@ -648,6 +653,48 @@ class TestProductsIndemnityAndFeatures:
         with patch.object(data_files, "_get_project_root", return_value=tmp_path):
             assert validate_delivery() == 1
         assert "identical resolution fingerprint" in capsys.readouterr().out
+
+    def test_twin_different_format_passes(self, tmp_path) -> None:
+        delivery = [{"zones": ["domestic"], "span": "within", "days_max": 3}]
+        _write_laposte_bundle(
+            tmp_path,
+            products=[
+                {
+                    "id": "prod_a",
+                    "zones": ["domestic"],
+                    "tracking": "optional",
+                    "delivery": delivery,
+                    "format": [
+                        {
+                            "zones": ["domestic"],
+                            "thickness": {"max": 20},
+                            "effective_from": "2027-01-01",
+                            "effective_to": None,
+                        }
+                    ],
+                },
+                {
+                    "id": "prod_b",
+                    "zones": ["domestic"],
+                    "tracking": "optional",
+                    "delivery": delivery,
+                    "format": [
+                        {
+                            "zones": ["domestic"],
+                            "thickness": {"max": 30},
+                            "effective_from": "2027-01-01",
+                            "effective_to": None,
+                        }
+                    ],
+                },
+            ],
+            graph_products={
+                "prod_a": {"zones": ["domestic"], "weight_tiers": ["W0020"]},
+                "prod_b": {"zones": ["domestic"], "weight_tiers": ["W0020"]},
+            },
+        )
+        with patch.object(data_files, "_get_project_root", return_value=tmp_path):
+            assert validate_delivery() == 0
 
     def test_included_features_not_array(self, tmp_path, capsys) -> None:
         _write_laposte_bundle(

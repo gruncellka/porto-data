@@ -10,8 +10,13 @@
       "service_id": "a_mail_plus",
       "price": [
         {
-          "amount": 290,
+          "amount": 390,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 410,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -22,7 +27,7 @@
         {
           "amount": 200,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     }

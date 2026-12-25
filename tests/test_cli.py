@@ -197,6 +197,16 @@ class TestCLICommandFunctions:
         monkeypatch.setattr("cli.commands.validate.validate_delivery_cmd", lambda: 1)
         assert validate_all() == 1
 
+    def test_validate_all_stops_on_graph_failure(self, monkeypatch):
+        monkeypatch.setattr("cli.commands.validate.validate_schema", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_mappings", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_markets_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_addresses_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_kinds", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_delivery_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_graph", lambda analyze=False: 1)
+        assert validate_all() == 1
+
     def test_validate_mappings_delegate(self, monkeypatch):
         monkeypatch.setattr("cli.commands.validate.validate_mappings_layout", lambda: 42)
         assert validate_mappings() == 42

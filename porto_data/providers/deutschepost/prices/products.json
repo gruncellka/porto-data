@@ -14,6 +14,11 @@
         {
           "amount": 95,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 115,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -26,6 +31,11 @@
         {
           "amount": 125,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 145,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -38,6 +48,11 @@
         {
           "amount": 125,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 145,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -50,6 +65,11 @@
         {
           "amount": 125,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 145,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -62,6 +82,11 @@
         {
           "amount": 110,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 125,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -74,6 +99,11 @@
         {
           "amount": 180,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 210,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -86,6 +116,11 @@
         {
           "amount": 180,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 210,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -98,6 +133,11 @@
         {
           "amount": 180,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 210,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -110,6 +150,11 @@
         {
           "amount": 180,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 235,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -122,6 +167,11 @@
         {
           "amount": 330,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -134,6 +184,11 @@
         {
           "amount": 330,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -146,6 +201,11 @@
         {
           "amount": 330,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -158,6 +218,11 @@
         {
           "amount": 290,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 500,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]
@@ -170,7 +235,7 @@
         {
           "amount": 650,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     },
@@ -182,7 +247,7 @@
         {
           "amount": 650,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     },
@@ -194,7 +259,7 @@
         {
           "amount": 650,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     },
@@ -206,7 +271,7 @@
         {
           "amount": 1700,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     },
@@ -218,7 +283,7 @@
         {
           "amount": 1700,
           "effective_from": "2026-01-01",
-          "effective_to": null
+          "effective_to": "2027-01-01"
         }
       ]
     },
@@ -230,6 +295,102 @@
         {
           "amount": 1700,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "product_id": "midibrief",
+      "zone": "zone_1_eu",
+      "weight_tier": "W0500",
+      "price": [
+        {
+          "amount": 380,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "midibrief",
+      "zone": "zone_2_europe",
+      "weight_tier": "W0500",
+      "price": [
+        {
+          "amount": 380,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "midibrief",
+      "zone": "world",
+      "weight_tier": "W0500",
+      "price": [
+        {
+          "amount": 380,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "grossbrief",
+      "zone": "domestic",
+      "weight_tier": "W1000",
+      "price": [
+        {
+          "amount": 235,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "grossbrief",
+      "zone": "zone_1_eu",
+      "weight_tier": "W1000",
+      "price": [
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "grossbrief",
+      "zone": "zone_2_europe",
+      "weight_tier": "W1000",
+      "price": [
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "grossbrief",
+      "zone": "world",
+      "weight_tier": "W1000",
+      "price": [
+        {
+          "amount": 680,
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "product_id": "maxibrief",
+      "zone": "domestic",
+      "weight_tier": "W2000",
+      "price": [
+        {
+          "amount": 500,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]

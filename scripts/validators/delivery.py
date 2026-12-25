@@ -95,13 +95,46 @@ def _resolution_fingerprint(product: dict[str, Any], zone: str) -> tuple[Any, ..
         envelope_key = frozenset(str(x) for x in envelopes if isinstance(x, str))
     else:
         envelope_key = frozenset()
+    format_key = _format_zone_signature(product, zone)
     return (
         _delivery_zone_signature(product, zone),
         tier,
         features_key,
         product.get("tracking"),
         envelope_key,
+        format_key,
     )
+
+
+def _format_zone_signature(product: dict[str, Any], zone: str) -> tuple[Any, ...]:
+    periods = product.get("format")
+    if not isinstance(periods, list):
+        return ()
+    rows: list[tuple[Any, ...]] = []
+    for period in periods:
+        if not isinstance(period, dict):
+            continue
+        zones = period.get("zones")
+        if not isinstance(zones, list) or zone not in zones:
+            continue
+        rows.append(
+            (
+                period.get("effective_from"),
+                period.get("effective_to"),
+                _bound_tuple(period.get("length")),
+                _bound_tuple(period.get("width")),
+                _bound_tuple(period.get("thickness")),
+                _bound_tuple(period.get("weight")),
+                period.get("length_ratio"),
+            )
+        )
+    return tuple(rows)
+
+
+def _bound_tuple(value: object) -> tuple[Any, Any] | None:
+    if not isinstance(value, dict):
+        return None
+    return (value.get("min"), value.get("max"))
 
 
 def _validate_included_features(

@@ -2,6 +2,15 @@
 
 How we reconcile **product and service prices** in this bundle with official carrier sources. This is **reference data**, not a legal tariff publication.
 
+Date intervals: [README.md](../README.md) § Tariff cycles.
+
+| Provider | Zone | Cycle |
+| --- | --- | --- |
+| deutschepost | Europe/Berlin | 2026-01-01 to 2027-01-01, then the provisionally approved 2027 grid. Mark purchase: Internetmarke. |
+| laposte | Europe/Paris | 2026-01-01 to 2027-01-01, then the published 2027 grid. Mark purchase: none. |
+| swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01, then 2027 prices and letter format structure. Mark purchase: none. |
+| ukrposhta | Europe/Kyiv | Domestic from 2026-01-01, international from 2026-04-01, both open. The 2027 ceiling is not a retail price. Mark purchase: none. |
+
 **Provider notes:** [deutschepost.md](providers/deutschepost.md) · [ukrposhta.md](providers/ukrposhta.md) · [laposte.md](providers/laposte.md) · [swisspost.md](providers/swisspost.md)
 
 ---
@@ -11,9 +20,9 @@ How we reconcile **product and service prices** in this bundle with official car
 | Layer | Tool | Proves |
 |-------|------|--------|
 | Structure | `make validate` | Schema, graph edges, catalog ids, cross-file refs, service/feature `kind` enum |
-| Amounts | Manual reconciliation (this doc + provider notes) | Cent/rappen amounts match official tables on a given date |
+| Amounts | `tests/test_prices.py` plus provider notes | Every catalog price row matches the verified grids on both sides of the catalog close date |
 
-There is **no automated tariff oracle** in CI. Wrong amounts that still satisfy the schema will pass validation.
+CI checks the committed snapshot. A live carrier page is still reconciled by hand when a tariff changes.
 
 ---
 
@@ -57,10 +66,10 @@ Use **per-country or multi-zone** models when the official table is country- or 
 
 | Provider | Last checked (UTC) | Confidence | Notes |
 |----------|-------------------|------------|-------|
-| Deutsche Post | 2026-06-21 | verified | Letter ladder + Einschreiben surcharges vs deutschepost.de |
-| Ukrposhta | 2026-06-21 | verified | **Letters only** — `lyst_standartnyi` + domestic `dokument` + international letters + AR / intl registered; parcels and non-letter variants out of scope |
-| La Poste | 2026-06-21 | verified | Lettre verte / suivie / Services Plus / recommandée vs laposte.fr 2026 tables |
-| Swiss Post | 2026-06-21 | verified | A/B domestic + international documents + thickness surcharge vs post.ch |
+| Deutsche Post | 2026-12-25 | verified | 2026 ladder plus 2027 prices, Midibrief, and format periods vs deutschepost.de |
+| Ukrposhta | 2026-12-25 | verified | **Letters only** — operator retail page still 24 / 72 / 55 UAH; 2027 ceiling is not a retail price |
+| La Poste | 2026-12-25 | verified | 2026 tables plus 2027 successor rows vs laposte.fr |
+| Swiss Post | 2026-12-25 | verified | 2027 standard, midi, large, international Großbrief, and closed thickness surcharge vs post.ch |
 
 ---
 

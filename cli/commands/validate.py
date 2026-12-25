@@ -7,6 +7,7 @@ from scripts.validators.graph import validate_graph as _validate_provider_graph
 from scripts.validators.kinds import validate_kinds as _validate_kinds_impl
 from scripts.validators.mappings_layout import validate_mappings_layout
 from scripts.validators.markets import validate_markets
+from scripts.validators.periods import validate_periods
 from scripts.validators.schema import validate_all_schemas
 
 
@@ -73,4 +74,7 @@ def validate_all() -> int:
     delivery_result = validate_delivery_cmd()
     if delivery_result != 0:
         return delivery_result
-    return validate_graph(analyze=False)
+    graph_result = validate_graph(analyze=False)
+    if graph_result != 0:
+        return graph_result
+    return validate_periods()

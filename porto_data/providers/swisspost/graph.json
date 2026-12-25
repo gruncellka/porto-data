@@ -134,6 +134,16 @@
           "W0100"
         ]
       },
+      "a_post_midibrief": {
+        "zones": [
+          "domestic"
+        ],
+        "weight_tiers": [
+          "W0100",
+          "W0250",
+          "W0500"
+        ]
+      },
       "a_post_grossbrief": {
         "zones": [
           "domestic"
@@ -152,6 +162,16 @@
           "W0020",
           "W0050",
           "W0100"
+        ]
+      },
+      "b_post_midibrief": {
+        "zones": [
+          "domestic"
+        ],
+        "weight_tiers": [
+          "W0100",
+          "W0250",
+          "W0500"
         ]
       },
       "b_post_grossbrief": {
@@ -181,8 +201,12 @@
           "world"
         ],
         "weight_tiers": [
+          "W0020",
+          "W0050",
+          "W0100",
           "W0250",
-          "W0500"
+          "W0500",
+          "W1000"
         ]
       },
       "international_maxibrief": {
@@ -215,6 +239,11 @@
             "base": "a_post_standardbrief"
           }
         },
+        "a_post_midibrief": {
+          "domestic": {
+            "base": "a_post_midibrief"
+          }
+        },
         "a_post_grossbrief": {
           "domestic": {
             "base": "a_post_grossbrief"
@@ -223,6 +252,11 @@
         "b_post_standardbrief": {
           "domestic": {
             "base": "b_post_standardbrief"
+          }
+        },
+        "b_post_midibrief": {
+          "domestic": {
+            "base": "b_post_midibrief"
           }
         },
         "b_post_grossbrief": {

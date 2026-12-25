@@ -38,45 +38,20 @@ def run_validate_service_prices(
     services: dict[str, Any] | None,
     service_prices: list[dict[str, Any]],
 ) -> None:
-    """Validate that service and price ``effective_to`` dates match."""
+    """A service price may end while the service stays available.
+
+    The service row and its price rows are separate intervals. This check only
+    requires that a priced service id exists.
+    """
     for price_entry in service_prices:
         service_id = price_entry.get("service_id")
         if not service_id:
             continue
-
-        price_entries = price_entry.get("price", [])
-        price_effective_to = None
-        for price_item in price_entries:
-            effective_to = price_item.get("effective_to")
-            if effective_to is not None:
-                price_effective_to = effective_to
-                break
-
-        if price_effective_to is not None:
-            service = get_service_by_id(services, str(service_id))
-            if not service:
-                results["errors"].append(
-                    f"Service '{service_id}' has prices but service not found in services.json"
-                )
-                continue
-
-            service_effective_to = service.get("effective_to")
-
-            if service_effective_to is None:
-                results["errors"].append(
-                    f"Service '{service_id}' has prices with effective_to='{price_effective_to}' "
-                    f"but service does not have effective_to set. Service must be marked as discontinued "
-                    f"when prices are discontinued. "
-                    f"Price found in: {SERVICE_PRICES_FILE} -> service_prices. "
-                    f"Service found in: {SERVICES_FILE} -> services"
-                )
-            elif service_effective_to != price_effective_to:
-                results["errors"].append(
-                    f"Service '{service_id}' has price effective_to='{price_effective_to}' "
-                    f"but service effective_to='{service_effective_to}'. Dates must match. "
-                    f"Price found in: {SERVICE_PRICES_FILE} -> service_prices. "
-                    f"Service found in: {SERVICES_FILE} -> services"
-                )
+        if get_service_by_id(services, str(service_id)) is None:
+            results["errors"].append(
+                f"Service '{service_id}' has prices but service not found in services.json. "
+                f"Price found in: {SERVICE_PRICES_FILE}."
+            )
 
 
 def run_validate_graph_services(

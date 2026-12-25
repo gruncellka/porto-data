@@ -183,8 +183,8 @@ class TestServicesHelpersCoverage:
             ],
         )
         assert any("not found" in e for e in r["errors"])
-        assert any("does not have effective_to" in e for e in r["errors"])
-        assert any("Dates must match" in e for e in r["errors"])
+        assert not any("does not have effective_to" in e for e in r["errors"])
+        assert not any("Dates must match" in e for e in r["errors"])
 
 
 class TestUnitsEarlyReturns:

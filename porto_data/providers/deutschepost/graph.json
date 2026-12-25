@@ -143,6 +143,16 @@
           "W0050"
         ]
       },
+      "midibrief": {
+        "zones": [
+          "zone_1_eu",
+          "zone_2_europe",
+          "world"
+        ],
+        "weight_tiers": [
+          "W0500"
+        ]
+      },
       "grossbrief": {
         "zones": [
           "domestic",
@@ -151,7 +161,8 @@
           "world"
         ],
         "weight_tiers": [
-          "W0500"
+          "W0500",
+          "W1000"
         ]
       },
       "maxibrief": {
@@ -162,7 +173,8 @@
           "world"
         ],
         "weight_tiers": [
-          "W1000"
+          "W1000",
+          "W2000"
         ]
       },
       "maxibrief_ausland": {

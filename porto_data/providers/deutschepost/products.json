@@ -2,7 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json",
   "file_type": "products",
   "unit": {
-    "weight": "g"
+    "weight": "g",
+    "dimension": "mm"
   },
   "products": [
     {
@@ -41,6 +42,54 @@
           ],
           "span": "within",
           "days_max": 12
+        }
+      ],
+      "format": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 140,
+            "max": 235
+          },
+          "width": {
+            "min": 90,
+            "max": 125
+          },
+          "thickness": {
+            "max": 5
+          },
+          "weight": {
+            "max": 20
+          },
+          "length_ratio": 1.4,
+          "effective_from": "2026-01-01",
+          "effective_to": null
+        },
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 235
+          },
+          "width": {
+            "min": 90,
+            "max": 125
+          },
+          "thickness": {
+            "max": 5
+          },
+          "weight": {
+            "max": 20
+          },
+          "length_ratio": 1.4,
+          "effective_from": "2026-01-01",
+          "effective_to": null
         }
       ]
     },
@@ -81,6 +130,110 @@
           "span": "within",
           "days_max": 12
         }
+      ],
+      "format": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 100,
+            "max": 235
+          },
+          "width": {
+            "min": 70,
+            "max": 125
+          },
+          "thickness": {
+            "max": 10
+          },
+          "weight": {
+            "max": 50
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": null
+        },
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 235
+          },
+          "width": {
+            "min": 90,
+            "max": 125
+          },
+          "thickness": {
+            "max": 10
+          },
+          "weight": {
+            "max": 50
+          },
+          "length_ratio": 1.4,
+          "effective_from": "2026-01-01",
+          "effective_to": null
+        }
+      ]
+    },
+    {
+      "id": "midibrief",
+      "name": "Midibrief",
+      "label": "Midi Letter",
+      "envelope_ids": [
+        "C5",
+        "C4",
+        "B4"
+      ],
+      "zones": [
+        "zone_1_eu",
+        "zone_2_europe",
+        "world"
+      ],
+      "weight_tier": "W0500",
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "mark_type": "stamp",
+      "tracking": "optional",
+      "delivery": [
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "span": "within",
+          "days_max": 12
+        }
+      ],
+      "format": [
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 381
+          },
+          "width": {
+            "min": 90,
+            "max": 305
+          },
+          "thickness": {
+            "max": 20
+          },
+          "weight": {
+            "max": 500
+          },
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "length_ratio": 1.4
+        }
       ]
     },
     {
@@ -89,7 +242,8 @@
       "label": "Large Letter",
       "envelope_ids": [
         "C5",
-        "C4"
+        "C4",
+        "B4"
       ],
       "zones": [
         "domestic",
@@ -119,6 +273,98 @@
           ],
           "span": "within",
           "days_max": 12
+        }
+      ],
+      "format": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 100,
+            "max": 353
+          },
+          "width": {
+            "min": 70,
+            "max": 250
+          },
+          "thickness": {
+            "max": 20
+          },
+          "weight": {
+            "max": 500
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 353
+          },
+          "width": {
+            "min": 90,
+            "max": 250
+          },
+          "thickness": {
+            "max": 20
+          },
+          "weight": {
+            "max": 500
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01",
+          "length_ratio": 1.4
+        },
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 100,
+            "max": 353
+          },
+          "width": {
+            "min": 70,
+            "max": 250
+          },
+          "thickness": {
+            "max": 30
+          },
+          "weight": {
+            "max": 1000
+          },
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        },
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 381
+          },
+          "width": {
+            "min": 90,
+            "max": 305
+          },
+          "thickness": {
+            "max": 30
+          },
+          "weight": {
+            "max": 1000
+          },
+          "effective_from": "2027-01-01",
+          "effective_to": null,
+          "length_ratio": 1.4
         }
       ]
     },
@@ -160,6 +406,74 @@
           "span": "within",
           "days_max": 12
         }
+      ],
+      "format": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 100,
+            "max": 353
+          },
+          "width": {
+            "min": 70,
+            "max": 250
+          },
+          "thickness": {
+            "max": 50
+          },
+          "weight": {
+            "max": 1000
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "length": {
+            "min": 140,
+            "max": 353
+          },
+          "width": {
+            "min": 90,
+            "max": 250
+          },
+          "thickness": {
+            "max": 50
+          },
+          "weight": {
+            "max": 1000
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01",
+          "length_ratio": 1.4
+        },
+        {
+          "zones": [
+            "domestic"
+          ],
+          "length": {
+            "min": 100,
+            "max": 381
+          },
+          "width": {
+            "min": 70,
+            "max": 305
+          },
+          "thickness": {
+            "max": 30
+          },
+          "weight": {
+            "max": 2000
+          },
+          "effective_from": "2027-01-01",
+          "effective_to": null
+        }
       ]
     },
     {
@@ -178,7 +492,7 @@
       ],
       "weight_tier": "W2000",
       "effective_from": "2026-01-01",
-      "effective_to": null,
+      "effective_to": "2027-01-01",
       "mark_type": "stamp",
       "tracking": "optional",
       "delivery": [
@@ -190,6 +504,20 @@
           ],
           "span": "within",
           "days_max": 12
+        }
+      ],
+      "format": [
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "weight": {
+            "max": 2000
+          },
+          "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
         }
       ]
     }
