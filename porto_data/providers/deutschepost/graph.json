@@ -274,6 +274,62 @@
             }
           }
         },
+        "midibrief": {
+          "zone_1_eu": {
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
+            "services": {
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
+            }
+          },
+          "zone_2_europe": {
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
+            "services": {
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
+            }
+          },
+          "world": {
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
+            "services": {
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
+            }
+          }
+        },
         "grossbrief": {
           "domestic": {
             "base": 21,
@@ -284,21 +340,87 @@
             }
           },
           "zone_1_eu": {
-            "base": 10051,
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              },
+              {
+                "code": 10071,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
             "services": {
-              "einschreiben": 11056
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                },
+                {
+                  "code": 11076,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
             }
           },
           "zone_2_europe": {
-            "base": 10051,
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              },
+              {
+                "code": 10071,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
             "services": {
-              "einschreiben": 11056
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                },
+                {
+                  "code": 11076,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
             }
           },
           "world": {
-            "base": 10051,
+            "base": [
+              {
+                "code": 10051,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              },
+              {
+                "code": 10071,
+                "effective_from": "2027-01-01",
+                "effective_to": null
+              }
+            ],
             "services": {
-              "einschreiben": 11056
+              "einschreiben": [
+                {
+                  "code": 11056,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                },
+                {
+                  "code": 11076,
+                  "effective_from": "2027-01-01",
+                  "effective_to": null
+                }
+              ]
             }
           }
         },
@@ -312,21 +434,57 @@
             }
           },
           "zone_1_eu": {
-            "base": 10071,
+            "base": [
+              {
+                "code": 10071,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              }
+            ],
             "services": {
-              "einschreiben": 11076
+              "einschreiben": [
+                {
+                  "code": 11076,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                }
+              ]
             }
           },
           "zone_2_europe": {
-            "base": 10071,
+            "base": [
+              {
+                "code": 10071,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              }
+            ],
             "services": {
-              "einschreiben": 11076
+              "einschreiben": [
+                {
+                  "code": 11076,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                }
+              ]
             }
           },
           "world": {
-            "base": 10071,
+            "base": [
+              {
+                "code": 10071,
+                "effective_from": "2026-01-01",
+                "effective_to": "2027-01-01"
+              }
+            ],
             "services": {
-              "einschreiben": 11076
+              "einschreiben": [
+                {
+                  "code": 11076,
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2027-01-01"
+                }
+              ]
             }
           }
         },

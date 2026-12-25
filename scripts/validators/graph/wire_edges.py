@@ -10,6 +10,37 @@ from scripts.validators.base import ValidationResults
 from .edge_access import product_edges, validate_edges_container, wire_edges
 
 
+def _wire_periods(raw: object) -> list[tuple[object, str | None, str | None]]:
+    if raw is None:
+        return []
+    if isinstance(raw, list):
+        rows: list[tuple[object, str | None, str | None]] = []
+        for item in raw:
+            if not isinstance(item, dict) or "code" not in item:
+                continue
+            rows.append((item.get("code"), item.get("effective_from"), item.get("effective_to")))
+        return rows
+    return [(raw, None, None)]
+
+
+def _periods_overlap(
+    start: str | None,
+    end: str | None,
+    other_start: str | None,
+    other_end: str | None,
+) -> bool:
+    left_start = start or ""
+    right_start = other_start or ""
+    left_end = end or "9999-12-31"
+    right_end = other_end or "9999-12-31"
+    return left_start < right_end and right_start < left_end
+
+
+def _wire_codes_equal_product(raw: object, product_id: str) -> bool:
+    periods = _wire_periods(raw)
+    return bool(periods) and all(code == product_id for code, _start, _end in periods)
+
+
 def run_validate_strategy(
     results: ValidationResults,
     *,
@@ -75,7 +106,7 @@ def run_validate_wire_edges(
 
     strategy = graph.get("strategy")
     product_links = product_edges(graph)
-    seen_wire_codes: dict[str, str] = {}
+    seen_wire_codes: dict[str, list[tuple[str, str | None, str | None]]] = {}
 
     for wire_id, products_wire in wire_root.items():
         if not isinstance(products_wire, dict):
@@ -104,16 +135,18 @@ def run_validate_wire_edges(
                 if not isinstance(zone_entry, dict):
                     continue
                 base = zone_entry.get("base")
-                if base is not None:
-                    code_key = f"{wire_id}:{base}"
-                    prior_product = seen_wire_codes.get(code_key)
-                    if prior_product and prior_product != product_id:
-                        results["errors"].append(
-                            f"{GRAPH_FILE}: duplicate wire base {base!r} on {wire_id} "
-                            f"({prior_product} vs {product_id})"
-                        )
-                    else:
-                        seen_wire_codes[code_key] = product_id
+                for code, start, end in _wire_periods(base):
+                    code_key = f"{wire_id}:{code}"
+                    prior_rows = seen_wire_codes.setdefault(code_key, [])
+                    for prior_product, prior_start, prior_end in prior_rows:
+                        if prior_product != product_id and _periods_overlap(
+                            start, end, prior_start, prior_end
+                        ):
+                            results["errors"].append(
+                                f"{GRAPH_FILE}: duplicate wire base {code!r} on {wire_id} "
+                                f"({prior_product} vs {product_id})"
+                            )
+                    prior_rows.append((product_id, start, end))
                 if base is None:
                     if strategy == "service" and wire_id == "internetmarke":
                         results["errors"].append(
@@ -125,7 +158,7 @@ def run_validate_wire_edges(
                             f"{GRAPH_FILE}: wire.{wire_id}.{product_id}.{zone_id}.base "
                             "is null (TBD catalog code)"
                         )
-                elif strategy == "id" and base != product_id:
+                elif strategy == "id" and not _wire_codes_equal_product(base, product_id):
                     results["errors"].append(
                         f"{GRAPH_FILE}: wire.{wire_id}.{product_id}.{zone_id}.base "
                         f"must equal products.id {product_id!r} when strategy is id"

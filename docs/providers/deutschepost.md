@@ -95,7 +95,7 @@ Reference for **reconciling JSON with official letter/postcard tariffs** (not a 
 
 **`service_prices` (cents):** `einschreiben` 265 domestic / 370 international (`zone_1_eu`, `zone_2_europe`, `world`) · `einschreiben_einwurf` 235 · `einschreiben_rueckschein` 485 · `zusatzversicherung` 250.
 
-**Graph:** weight tiers in official ladder must appear in **`edges`**; prices via `dependencies` + `prices/products.json` / `prices/services.json`. Edges stay undated. Midibrief Internetmarke wire codes are not harvested yet, so `edges.wire` omits `midibrief`.
+**Graph:** weight tiers in official ladder must appear in **`edges`**; prices via `dependencies` + `prices/products.json` / `prices/services.json`. Product and mark edges stay undated. Internetmarke codes follow PPL 6.1 from 2027-01-01: Midibrief International `10051` / Einschreiben `11056`; Großbrief International `10071` / `11076`. Those two codes belonged to Großbrief and Maxibrief International in 2026, so the international wire rows are dated. Domestic codes stay `1` / `11` / `21` / `31`.
 
 ---
 

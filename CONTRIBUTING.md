@@ -68,6 +68,7 @@ Disambiguation when multiple products share zone + weight: [docs/resolution.md](
 2. `make validate`, then `make format` (or `make quality` for the full local gate).
 3. If hooks regenerate **`porto_data/metadata.json`** or **`docs/kinds.md`**, include those files in the commit.
 4. Commit. Subject prefer ≤50 characters, hard max 72. Optional body after a blank line, wrap at 72. `.githooks/commit-msg` rejects a subject or body line over 72, a body that does not follow a blank line, and a trailing period. Re-run `make install-hooks` once so an existing clone picks up that hook.
+5. Open the pull request into `dev`. When `dev` is green, fast-forward `main` to that SHA.
 
 ## Commands
 
@@ -107,12 +108,12 @@ Hooks may format, validate, lint, types-check, and refresh `metadata.json`. If t
 
 ## Releases
 
-`main` is the integration branch. Packages: npm `@gruncellka/porto-data`, PyPI `gruncellka-porto-data`.
+PRs land on `dev`. Fast-forward `main` to `dev` when `dev` is green. Packages: npm `@gruncellka/porto-data`, PyPI `gruncellka-porto-data`.
 
-1. Integrate on `main`; accumulate `[Unreleased]` in `CHANGELOG.md`. Do not tag while feature work is still landing.
-2. Cut `release/X.Y.Z` from stable `main` (CI green).
+1. Integrate on `dev`; accumulate `[Unreleased]` in `CHANGELOG.md`. Do not tag while feature work is still landing.
+2. Fast-forward `main` to `dev`, then cut `release/X.Y.Z` from stable `main` (CI green).
 3. On the release branch: dated changelog; `bump2version` (`tag = False` in `.bumpversion.cfg`; commit `release: vX.Y.Z`); `make metadata`; `make quality` and `make test-cov`.
 4. Tag `vX.Y.Z` manually; push branch and tag. Tag push triggers `.github/workflows/publish.yml`.
-5. Merge the release branch back to `main`.
+5. Merge the release branch back to `main`, then fast-forward `dev` to `main`.
 
 A direct bump + tag on `main` is acceptable only for small, isolated fixes when no other PRs are in flight.

@@ -119,7 +119,7 @@ World zone uses the Zone 2 amounts: standard **250→260 / 420→430 / 550→570
 
 **Zones:** `zone_1_eu` and `world` — same amounts per row where table is flat.
 
-**Rules:** `domestic_letter_thickness` → thickness (20, 50] mm → `zuschlag_dicke`.
+**Rules:** `domestic_letter_thickness` → thickness (20, 50] mm → `zuschlag_dicke` until 2027-01-01. The service row ends on that date.
 
 ---
 

@@ -68,8 +68,9 @@ Catalog faces: `DL`, `C6`, `C5`, `C4`, `B4`.
 |---------|----------------|
 | `standardbrief` | DL, C6 |
 | `kompaktbrief` | DL, C6 |
-| `grossbrief` | C5, C4 |
+| `grossbrief` | C5, C4, B4 |
 | `maxibrief` | C5, C4, B4 |
+| `midibrief` | C5, C4, B4 |
 | `maxibrief_ausland` | C5, C4, B4 |
 
 ### Swiss Post
@@ -77,6 +78,7 @@ Catalog faces: `DL`, `C6`, `C5`, `C4`, `B4`.
 | Product | envelope_ids |
 |---------|----------------|
 | `a_post_standardbrief`, `b_post_standardbrief` | DL, C6, C5 |
+| `a_post_midibrief`, `b_post_midibrief` | DL, C6, C5 |
 | `a_post_grossbrief`, `b_post_grossbrief` | C4, B4 |
 | `international_standardbrief` | DL, C6, C5 |
 | `international_grossbrief` | C4, B4 |

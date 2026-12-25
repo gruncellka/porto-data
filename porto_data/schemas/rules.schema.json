@@ -91,6 +91,20 @@
             "type": "string",
             "pattern": "^[a-z_]+$",
             "description": "Native services.json id; must have a row in prices/services.json"
+          },
+          "effective_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
           }
         }
       }

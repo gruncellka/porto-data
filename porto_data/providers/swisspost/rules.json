@@ -18,7 +18,9 @@
       ],
       "min_exclusive": 20,
       "max_inclusive": 50,
-      "service_id": "zuschlag_dicke"
+      "service_id": "zuschlag_dicke",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01"
     }
   ]
 }

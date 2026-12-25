@@ -5,8 +5,11 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 
 from tests.catalog import (
+    ROOT,
     cycle,
     format_on,
+    graph,
+    load,
     midnight,
     on_instant,
     price_on,
@@ -100,3 +103,39 @@ def test_service_price_follows_provider_midnight() -> None:
     assert service_on("swisspost", "zuschlag_dicke", on_instant(first, "swisspost")) is None
     assert service_on("deutschepost", "einschreiben", prior, "zone_1_eu") == 370
     assert service_on("deutschepost", "einschreiben", change, "zone_1_eu") == 395
+
+
+def test_grossbrief_keeps_b4_and_midibrief_wire_follows_the_clock() -> None:
+    prior, change = cycle()
+    gross = product("deutschepost", "grossbrief")
+    midi = product("deutschepost", "midibrief")
+    assert gross["envelope_ids"] == ["C5", "C4", "B4"]
+    assert midi["envelope_ids"] == ["C5", "C4", "B4"]
+    wire = graph("deutschepost")["edges"]["wire"]["internetmarke"]
+    assert _wire_on(wire["grossbrief"]["world"]["base"], prior) == 10051
+    assert _wire_on(wire["grossbrief"]["world"]["base"], change) == 10071
+    assert _wire_on(wire["midibrief"]["world"]["base"], prior) is None
+    assert _wire_on(wire["midibrief"]["world"]["base"], change) == 10051
+    swiss = next(
+        row
+        for row in load(ROOT / "providers/swisspost/services.json")["services"]
+        if row["id"] == "zuschlag_dicke"
+    )
+    assert swiss["effective_to"] == change.isoformat()
+
+
+def _wire_on(raw: object, on: object) -> int | None:
+    from datetime import date
+
+    from scripts.validators.periods import contains
+
+    if isinstance(raw, int):
+        return raw
+    if not isinstance(raw, list) or not isinstance(on, date):
+        return None
+    for period in raw:
+        if isinstance(period, dict) and contains(
+            on, period.get("effective_from"), period.get("effective_to")
+        ):
+            return int(period["code"])
+    return None
