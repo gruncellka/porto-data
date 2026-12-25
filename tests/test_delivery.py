@@ -14,6 +14,10 @@ _WORKING_DAYS = {"weekdays": "mon_sat", "exclude_public_holidays": True}
 def test_format_zone_signature_skips_bad_periods() -> None:
     assert _format_zone_signature({}, "domestic") == ()
     assert _format_zone_signature({"format": ["skip", {"zones": ["world"]}]}, "domestic") == ()
+    assert _format_zone_signature(
+        {"format": [{"zones": ["domestic"], "thickness": "bad"}]},
+        "domestic",
+    ) == ((None, None, None),)
 
 
 def _delivery_domestic_next() -> list[dict]:

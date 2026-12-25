@@ -55,9 +55,7 @@ def test_format_follows_provider_midnight() -> None:
     after = format_on("deutschepost", "grossbrief", "domestic", on_instant(first, "deutschepost"))
     assert before is not None and after is not None
     assert before["thickness"]["max"] == 20
-    assert before["weight"]["max"] == 500
     assert after["thickness"]["max"] == 30
-    assert after["weight"]["max"] == 1000
     swiss_last = midnight(change, "swisspost") - timedelta(microseconds=1)
     swiss_first = midnight(change, "swisspost")
     swiss_before = format_on(
@@ -67,12 +65,12 @@ def test_format_follows_provider_midnight() -> None:
         "swisspost", "a_post_standardbrief", "domestic", on_instant(swiss_first, "swisspost")
     )
     assert swiss_before is not None and swiss_after is not None
-    assert swiss_before["weight"]["max"] == 100
-    assert swiss_after["weight"]["max"] == 50
+    assert swiss_before["thickness"]["max"] == 50
+    assert swiss_after["thickness"]["max"] == 20
     assert format_on("deutschepost", "midibrief", "world", prior) is None
     opened = format_on("deutschepost", "midibrief", "world", change)
     assert opened is not None
-    assert opened["weight"]["max"] == 500
+    assert opened["thickness"]["max"] == 20
 
 
 def test_product_life_follows_provider_midnight() -> None:

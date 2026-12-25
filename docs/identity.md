@@ -98,7 +98,6 @@ products.json
   id ─────────────────────────────► graph.edges.products[id]
   id ─────────────────────────────► prices/products.json product_id
   zones[] ────────────────────────► zones.json (subset)
-  weight_tier? (optional) ──────► hint only (Deutsche Post); resolve weight via weights.json + graph
   envelope_ids[] ─────────────────► formats/envelopes.json
   mark_type ──────────────────────► marks.profiles[].type (must match)
   delivery[] (zones, span, days) ─► operator SLA per zone group

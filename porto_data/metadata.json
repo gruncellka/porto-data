@@ -5,7 +5,7 @@
     "version": "0.7.0",
     "description": "Multi-provider postal JSON: operator catalogs, pricing, shared policy (markets, restrictions), and schemas"
   },
-  "generated_at": "2026-12-25T17:34:26.290885Z",
+  "generated_at": "2026-12-25T18:49:47.424371Z",
   "policy": {
     "jurisdictions": {
       "data": {
@@ -121,13 +121,13 @@
       "products": {
         "data": {
           "path": "providers/deutschepost/products.json",
-          "checksum": "27487d13ec8b9ebb4bbf032e09912acbbceff5bc0b8a61fca3fd95f147514d45",
-          "size": 10865
+          "checksum": "5c4dc6ba59e0eb2332008ba7181d53dfec6151b4ea4c0ee1772b2747873a85ec",
+          "size": 7532
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "3b86fc708387c84023177e2a5943b427a568c4ea0df753c6391c22ee6e57c137",
-          "size": 11316,
+          "checksum": "28fdb68ae3fb7204566f9ffb35580fff350198af133220cc6d60d762bd15b679",
+          "size": 10698,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -258,8 +258,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "3b86fc708387c84023177e2a5943b427a568c4ea0df753c6391c22ee6e57c137",
-          "size": 11316,
+          "checksum": "28fdb68ae3fb7204566f9ffb35580fff350198af133220cc6d60d762bd15b679",
+          "size": 10698,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -377,8 +377,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "3b86fc708387c84023177e2a5943b427a568c4ea0df753c6391c22ee6e57c137",
-          "size": 11316,
+          "checksum": "28fdb68ae3fb7204566f9ffb35580fff350198af133220cc6d60d762bd15b679",
+          "size": 10698,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -504,13 +504,13 @@
       "products": {
         "data": {
           "path": "providers/swisspost/products.json",
-          "checksum": "151854c6e0f676d0858df7e786cea3f10d22d55c927a38d3272042bb2121b4d1",
-          "size": 10737
+          "checksum": "f83aa65a72d4e93ff108c54bc83218dc974dfe18f9b6e0451a8a51eaedf353ab",
+          "size": 8219
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "3b86fc708387c84023177e2a5943b427a568c4ea0df753c6391c22ee6e57c137",
-          "size": 11316,
+          "checksum": "28fdb68ae3fb7204566f9ffb35580fff350198af133220cc6d60d762bd15b679",
+          "size": 10698,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },

@@ -36,17 +36,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 50
-          },
-          "weight": {
-            "max": 100
           },
           "effective_from": "2026-01-01",
           "effective_to": "2027-01-01"
@@ -55,17 +46,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 50
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -102,17 +84,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 500
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -148,17 +121,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 50
-          },
-          "weight": {
-            "max": 1000
           },
           "effective_from": "2026-01-01",
           "effective_to": "2027-01-01"
@@ -167,17 +131,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 1000
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -215,17 +170,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 50
-          },
-          "weight": {
-            "max": 100
           },
           "effective_from": "2026-01-01",
           "effective_to": "2027-01-01"
@@ -234,17 +180,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 50
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -282,17 +219,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 500
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -329,17 +257,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 50
-          },
-          "weight": {
-            "max": 1000
           },
           "effective_from": "2026-01-01",
           "effective_to": "2027-01-01"
@@ -348,17 +267,8 @@
           "zones": [
             "domestic"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 1000
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -398,17 +308,8 @@
             "zone_1_eu",
             "world"
           ],
-          "length": {
-            "max": 250
-          },
-          "width": {
-            "max": 176
-          },
           "thickness": {
             "max": 5
-          },
-          "weight": {
-            "max": 100
           },
           "effective_from": "2026-01-01",
           "effective_to": null
@@ -447,17 +348,8 @@
             "zone_1_eu",
             "world"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 20
-          },
-          "weight": {
-            "max": 500
           },
           "effective_from": "2026-01-01",
           "effective_to": "2027-01-01"
@@ -467,17 +359,8 @@
             "zone_1_eu",
             "world"
           ],
-          "length": {
-            "max": 353
-          },
-          "width": {
-            "max": 250
-          },
           "thickness": {
             "max": 30
-          },
-          "weight": {
-            "max": 1000
           },
           "effective_from": "2027-01-01",
           "effective_to": null
@@ -507,19 +390,6 @@
           ],
           "span": "within",
           "days_max": 8
-        }
-      ],
-      "format": [
-        {
-          "zones": [
-            "zone_1_eu",
-            "world"
-          ],
-          "weight": {
-            "max": 2000
-          },
-          "effective_from": "2026-01-01",
-          "effective_to": "2027-01-01"
         }
       ]
     }

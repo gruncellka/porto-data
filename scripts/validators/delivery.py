@@ -121,11 +121,7 @@ def _format_zone_signature(product: dict[str, Any], zone: str) -> tuple[Any, ...
             (
                 period.get("effective_from"),
                 period.get("effective_to"),
-                _bound_tuple(period.get("length")),
-                _bound_tuple(period.get("width")),
                 _bound_tuple(period.get("thickness")),
-                _bound_tuple(period.get("weight")),
-                period.get("length_ratio"),
             )
         )
     return tuple(rows)

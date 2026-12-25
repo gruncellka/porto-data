@@ -2,7 +2,7 @@
 
 Catalog **`product.id`** is selected from provider context, destination zone, weight, optional envelope filter, optional shipment dimensions, provider date, and optional explicit product pin. There is no cross-provider product size taxonomy — see [id.md](id.md).
 
-The product `id` stays stable when only physical limits change. Dated `format` periods carry those limits. `graph.json` lists possible edges and has no dates.
+The product `id` stays stable when only physical limits change. Dated `format` periods carry pack thickness. Face fit is `envelope_ids`. Weight is `weights.json` plus graph tiers and dated prices. `graph.json` lists possible edges and has no dates.
 
 ## Inputs
 
@@ -13,7 +13,7 @@ The product `id` stays stable when only physical limits change. Dated `format` p
 | `weight` | Shipment weight (unit from `graph.unit.weight` / `weights.json`) → `weight_tier` |
 | `as_of` | Provider date. Selects product life, format period, and price period. |
 | `envelope_id` | Optional physical fit filter on `envelope_ids[]`. Absent = no constraint. Present = drop incompatible products. Never selects among remaining rows. Empty `envelope_ids[]` currently matches any envelope. |
-| `dimensions` | Optional shipment size. Each supplied measure is checked on its own against the format period for that date and zone. Absent measure = no constraint for that measure. Weight is always checked. |
+| `dimensions` | Optional shipment size. Thickness is checked against the format period for that date and zone. Face fit uses `envelope_ids`. Weight uses graph tiers and dated prices. |
 | `product_id` | Optional explicit pin to catalog `products.id` |
 | `services[]` | Optional requested service **kinds** (intent). Never catalog ids. |
 | `service_ids[]` | Optional pins to catalog `services.id` among options for those kinds |
@@ -24,9 +24,9 @@ The product `id` stays stable when only physical limits change. Dated `format` p
 2. Filter rows whose `zones` contains the target zone. `zones` lists possible zones over the product life, not the zones still sold on every date.
 3. When `envelope_id` is present, keep rows whose `envelope_ids[]` includes it (filter only).
 4. When `product_id` is pinned, select that row (must still match date, zone, envelope filter, format, and graph).
-5. Resolve `weight_tier` from `weights.json` for the given `weight`. A product `weight_tier` field, when present, is not the live matrix.
+5. Resolve `weight_tier` from `weights.json` for the given `weight`.
 6. Intersect with undated `graph.json` → `edges.products[product_id].zones` and `edges.products[product_id].weight_tiers`. Covering heavier tiers stay possible.
-7. When the product declares `format`, pick the period for that zone and date. Drop the product when a supplied measure sits outside that period.
+7. When the product declares `format`, pick the period for that zone and date. Drop the product when supplied thickness sits outside that period.
 8. Keep the product only when a price period for that `product_id` × `zone` × covering `weight_tier` contains the date.
 9. If exactly one product remains, use that `product.id`.
 10. If multiple products remain, apply provider-specific disambiguation below. Ambiguity is a valid result.

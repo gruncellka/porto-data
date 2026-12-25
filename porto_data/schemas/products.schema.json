@@ -99,11 +99,6 @@
             },
             "description": "Zones where this product is available (must align with graph.edges.products for this product_id)"
           },
-          "weight_tier": {
-            "type": "string",
-            "pattern": "^W[0-9]+$",
-            "description": "Optional single weight tier id when the product maps to one step; full matrix is graph.edges + weights + prices."
-          },
           "effective_from": {
             "type": [
               "string",
@@ -227,22 +222,8 @@
             "pattern": "^[a-z0-9_]+$"
           }
         },
-        "length": {
-          "$ref": "#/definitions/bound"
-        },
-        "width": {
-          "$ref": "#/definitions/bound"
-        },
         "thickness": {
           "$ref": "#/definitions/bound"
-        },
-        "weight": {
-          "$ref": "#/definitions/bound"
-        },
-        "length_ratio": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Minimum length divided by width."
         },
         "effective_from": {
           "type": [
