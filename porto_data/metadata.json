@@ -5,7 +5,7 @@
     "version": "0.7.0",
     "description": "Multi-provider postal JSON: operator catalogs, pricing, shared policy (markets, restrictions), and schemas"
   },
-  "generated_at": "2026-12-25T17:12:07.055257Z",
+  "generated_at": "2026-12-25T17:34:26.290885Z",
   "policy": {
     "jurisdictions": {
       "data": {
@@ -504,8 +504,8 @@
       "products": {
         "data": {
           "path": "providers/swisspost/products.json",
-          "checksum": "cb90126eefdbc6f42a8233730ff6a6dd061697773679921b270669cbcf56f795",
-          "size": 9951
+          "checksum": "151854c6e0f676d0858df7e786cea3f10d22d55c927a38d3272042bb2121b4d1",
+          "size": 10737
         },
         "schema": {
           "path": "schemas/products.schema.json",

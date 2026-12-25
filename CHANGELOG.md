@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - Product ids stay stable. Half-open provider dates on product, format, and price decide availability. Graph edges stay undated. `unit.dimension` is required when a product declares `format`.
 - Swiss Post `W0100`, `zuschlag_dicke`, and international Maxibrief end on 2027-01-01. The thickness service and rule now carry that end date.
 - Deutsche Post Großbrief keeps `B4`. Matrix docs match `envelope_ids`. Midibrief International Internetmarke codes are `10051` / `11056`. International Großbrief codes move to `10071` / `11076` on 2027-01-01, so those wire rows are dated.
+- Swiss domestic A/B letters keep format thickness 50 mm through 2026-12-31 so the thickness surcharge can attach. From 2027-01-01 the format max returns to 20 mm.
 
 ### Docs
 
