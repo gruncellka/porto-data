@@ -14,12 +14,11 @@ Dates follow the provider zone. `From` is inclusive. `Until` is exclusive. `Open
 | Provider | Zone | From | Until | Purchase |
 | --- | --- | --- | --- | --- |
 | 🇩🇪 Deutsche Post | Europe/Berlin | 2026-01-01 | 2027-01-01 | Internetmarke |
-| 🇺🇦 Ukrposhta domestic | Europe/Kyiv | 2026-01-01 | Open | none |
-| 🇺🇦 Ukrposhta international | Europe/Kyiv | 2026-04-01 | Open | none |
+| 🇺🇦 Ukrposhta | Europe/Kyiv | 2026-01-01¹ | Open | none |
 | 🇫🇷 La Poste | Europe/Paris | 2026-01-01 | 2027-01-01 | none |
 | 🇨🇭 Swiss Post | Europe/Zurich | 2026-01-01 | 2027-01-01 | none |
 
-Deutsche Post 2027 approval is provisional. Swiss Post 2027 adds midi letters. Only Deutsche Post has integrated mark purchase.
+¹ International tariffs effective from 2026-04-01. Detail lives in the [provider notes](docs/providers/).
 
 Shared **[policy](docs/policy.md)** and **[formats](docs/formats.md)** live at the bundle root; each provider’s catalog lives under **`providers/<id>/`** (products, services, prices, zones, weights, features, **`graph.json`**).
 

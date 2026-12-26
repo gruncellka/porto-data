@@ -22,7 +22,6 @@ All notable changes to this project will be documented in this file.
 
 - Clearance hub: DE Frankierzone 74×40 verified; IM sizes measured; clearance omitted; no catalog invent.
 - Resolution uses the provider date. Date-interval wording is not repeated in schemas and tariff notes.
-- README tariff table follows `providers.json` order and lists From / Until / Purchase.
 
 ## [0.7.0] - 2026-08-28
 
