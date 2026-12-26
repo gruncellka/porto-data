@@ -12,7 +12,6 @@
         "tracking",
         "insurance",
         "return_receipt",
-        "thickness",
         "acceptance_proof",
         "delivery_proof"
       ],
@@ -25,8 +24,7 @@
         "acceptance_proof",
         "recipient_signature",
         "return_receipt",
-        "delivery_proof",
-        "thickness"
+        "delivery_proof"
       ],
       "description": "Cross-provider feature grouping. Catalog identity is features[].id."
     }

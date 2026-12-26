@@ -136,10 +136,17 @@ def _validate_price_coverage(
                 and p.get("weight_tier") == weight_tier
                 for p in product_prices
             )
-            if not matching_price:
-                results["warnings"].append(
-                    f"No price found for product '{product_id}', zone '{zone}', weight_tier '{weight_tier}'"
-                )
+            if matching_price:
+                continue
+            tier_priced_elsewhere = any(
+                p.get("product_id") == product_id and p.get("weight_tier") == weight_tier
+                for p in product_prices
+            )
+            if tier_priced_elsewhere:
+                continue
+            results["warnings"].append(
+                f"No price found for product '{product_id}', zone '{zone}', weight_tier '{weight_tier}'"
+            )
 
 
 def run_validate_products_in_edges(

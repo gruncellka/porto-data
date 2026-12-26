@@ -71,7 +71,7 @@ Disambiguation when multiple products share zone + weight: [docs/resolution.md](
 
 ## Commands
 
-**Default `porto validate` order:** schema → mappings → markets → addresses → kinds → delivery → graph. Make targets wrap the CLI; use `porto validate --type …` for a single stage.
+**Default `porto validate` order:** schema → mappings → markets → addresses → kinds → delivery → graph → periods. Make targets wrap the CLI; use `porto validate --type …` for a single stage.
 
 | CLI | Purpose |
 | --- | ------- |
@@ -84,6 +84,7 @@ Disambiguation when multiple products share zone + weight: [docs/resolution.md](
 | `porto validate --type delivery` | Zone-scoped **`delivery[]`**, optional **`included_features[]`** / **`indemnity`** |
 | `porto validate --type graph` | `graph.json` (incl. `edges.products`, `edges.marks`) |
 | `porto validate --type graph --analyze` | Verbose graph report |
+| `porto validate --type periods` | Half-open price periods |
 | `porto metadata` | Regenerate `metadata.json` |
 
 | Make | Purpose |

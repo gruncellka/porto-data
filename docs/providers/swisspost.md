@@ -82,7 +82,7 @@ Reference for **reconciling JSON with official letter tariffs** (not a legal tar
 | **A Mail** | 1,40 | 1,70 | 2,75 |
 | **B Mail** | 1,10 | 1,35 | 2,25 |
 
-**Thickness:** >2 cm up to 5 cm → **+2,00 CHF** surcharge through 2026-12-31. The surcharge ends on 2027-01-01.
+The catalog does not encode a thickness surcharge. Face fit stays on `envelope_ids`.
 
 **International — documents**
 

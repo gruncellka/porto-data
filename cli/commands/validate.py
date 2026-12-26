@@ -54,8 +54,14 @@ def validate_graph(analyze: bool = False, provider: str | None = None) -> int:
     return exit_code
 
 
+def validate_periods_cmd() -> int:
+    """Validate half-open price periods."""
+    result: int = validate_periods()
+    return result
+
+
 def validate_all() -> int:
-    """Validate data bundle: schema → mappings → markets → addresses → kinds → delivery → graph."""
+    """Validate data bundle: schema → mappings → markets → addresses → kinds → delivery → graph → periods."""
     schema_result = validate_schema()
     if schema_result != 0:
         return schema_result

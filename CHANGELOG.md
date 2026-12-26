@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 - Deutsche Post Großbrief keeps `B4`. Matrix docs match `envelope_ids`. Midibrief International Internetmarke codes are `10051` / `11056`. International Großbrief codes move to `10071` / `11076` on 2027-01-01, so those wire rows are dated.
 - Product `format` thickness and Swiss `zuschlag_dicke` leave the catalog. Envelope face stays on `envelope_ids`. Weight stays on graph tiers, `weights.json`, and dated prices. Product `weight_tier` is gone.
 - Unused `rules.json` schema, validator, and loader helpers leave with the thickness surcharge.
+- Unused `thickness` service and feature kinds leave `kinds.schema.json`.
 
 ### Docs
 

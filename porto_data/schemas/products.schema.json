@@ -29,10 +29,6 @@
         "weight": {
           "type": "string",
           "const": "g"
-        },
-        "dimension": {
-          "type": "string",
-          "const": "mm"
         }
       },
       "additionalProperties": false

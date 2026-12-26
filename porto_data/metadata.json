@@ -5,7 +5,7 @@
     "version": "0.7.0",
     "description": "Multi-provider postal JSON: operator catalogs, pricing, shared policy (markets, restrictions), and schemas"
   },
-  "generated_at": "2026-12-25T20:16:04.291183Z",
+  "generated_at": "2026-12-26T15:41:16.901829Z",
   "policy": {
     "jurisdictions": {
       "data": {
@@ -126,8 +126,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "baf50e616052889fbf0b3ae5115056c8caac92c31eacdb0da2565670f5e1ea00",
-          "size": 9023,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -258,8 +258,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "baf50e616052889fbf0b3ae5115056c8caac92c31eacdb0da2565670f5e1ea00",
-          "size": 9023,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -377,8 +377,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "baf50e616052889fbf0b3ae5115056c8caac92c31eacdb0da2565670f5e1ea00",
-          "size": 9023,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -496,8 +496,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "baf50e616052889fbf0b3ae5115056c8caac92c31eacdb0da2565670f5e1ea00",
-          "size": 9023,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },

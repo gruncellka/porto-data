@@ -15,7 +15,7 @@ Supported providers: **Deutsche Post**, **Ukrposhta**, **La Poste**, **Swiss Pos
 | --- | --- | --- | --- | --- |
 | deutschepost | Europe/Berlin | 2026-01-01 to 2027-01-01 | 2027-01-01, provisional approval | Internetmarke |
 | laposte | Europe/Paris | 2026-01-01 to 2027-01-01 | 2027-01-01 | none |
-| swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01 | 2027-01-01, prices and letter format structure | none |
+| swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01 | 2027-01-01, prices and midi letters | none |
 | ukrposhta | Europe/Kyiv | domestic 2026-01-01, open; international 2026-04-01, open | none | none |
 
 Only Deutsche Post has integrated mark purchase. La Poste, Swiss Post, and Ukrposhta do not.

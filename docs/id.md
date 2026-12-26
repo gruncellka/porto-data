@@ -25,13 +25,13 @@ Many-to-one is expected (`einschreiben` and `einschreiben_einwurf` both `registe
 
 ### Service kinds
 
-`registered`, `registered_return_receipt`, `tracking`, `insurance`, `return_receipt`, `thickness`, `acceptance_proof`, `delivery_proof`
+`registered`, `registered_return_receipt`, `tracking`, `insurance`, `return_receipt`, `acceptance_proof`, `delivery_proof`
 
 La Poste recommandée is a **product** with features/indemnity, not service `registered`.
 
 ### Feature kinds
 
-`tracking`, `acceptance_proof`, `recipient_signature`, `return_receipt`, `delivery_proof`, `thickness`
+`tracking`, `acceptance_proof`, `recipient_signature`, `return_receipt`, `delivery_proof`
 
 ## Products
 

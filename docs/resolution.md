@@ -97,11 +97,12 @@ Disambiguation is **deterministic** from **zone + weight_tier** (not user choice
 |------------|------|------|-------------|
 | 501–1000 | W1000 | `domestic` through 2026-12-31 | `maxibrief` |
 | 501–1000 | W1000 | `zone_1_eu`, `zone_2_europe`, `world` through 2026-12-31 | `maxibrief` |
+| 51–500 | W0500 | `zone_1_eu`, `zone_2_europe`, `world` from 2027-01-01 | `midibrief` and `grossbrief` |
 | 501–1000 | W1000 | `domestic`, `zone_1_eu`, `zone_2_europe`, `world` from 2027-01-01 | `grossbrief` and, domestically, `maxibrief` |
 | 1001–2000 | W2000 | `zone_1_eu`, `zone_2_europe`, `world` through 2026-12-31 | `maxibrief_ausland` |
 | 1001–2000 | W2000 | `domestic` from 2027-01-01 | `maxibrief` |
 
-`maxibrief_ausland` never appears in `domestic` zone. Use **501 g** for `maxibrief` (W1000) and **1001 g** (or higher in W2000) for `maxibrief_ausland` — not 500 g (W0500, `grossbrief` tier).
+`maxibrief_ausland` never appears in `domestic` zone. From 2027-01-01, international `W0500` stays ambiguous until the caller pins `midibrief` or `grossbrief`. Envelope fit does not pick between those two rows.
 
 ### Ukrposhta — standard letter vs document (letters only)
 

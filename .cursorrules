@@ -87,7 +87,7 @@ See [docs/policy.md](docs/policy.md).
 - `scripts/validators/graph/` — package for `graph.json` (`validator`, `runner`, `edges`, `services`, `units`, `dependencies`, **`execution_manifest`**, **`marks_profiles`**, …). Import as `scripts.validators.graph`.
 - Results shape: `ValidationResults` in `scripts.validators.base`.
 
-CLI / default order: **schema → mappings → markets → addresses → kinds → delivery → graph** (`porto validate` / `make validate`).
+CLI / default order: **schema → mappings → markets → addresses → kinds → delivery → graph → periods** (`porto validate` / `make validate`).
 
 CI (`.github/workflows/validation.yml`) must run the same chain; include **`validate-markets`** and **`validate-addresses`** between mappings and kinds.
 
