@@ -36,7 +36,6 @@ Cross-file structure lives in each provider’s **`graph.json`**. Locate entitie
 | ------- | ---- |
 | Weight bracket file | `weights.json` (`file_type`: `weights`) |
 | Single tier field | `weight_tier` |
-| Conditional rules file | `rules.json` (`file_type`: `provider_rules`) |
 | Address forms | `formats/addresses.json` (`file_type`: `addresses`) — [docs/formats.md](docs/formats.md) |
 | Wire channel | `graph.edges.wire` / `execution.json` `wire` |
 | Billing / execution tokens | `execution.json` `billing[]` / `execution[]` (`wallet`, `mark`) |
@@ -49,7 +48,7 @@ Cross-file structure lives in each provider’s **`graph.json`**. Locate entitie
 ### Reference direction (frozen)
 
 1. **Lookup dimensions** → destination, weight, optional envelope, optional product `id`, optional service `id` or `kind`. Envelope membership: [docs/matrix.md](docs/matrix.md).
-2. **graph.json, prices, rules** → concrete **`id`** only (never `kind`).
+2. **graph.json and prices** → concrete **`id`** only (never `kind`).
 3. **Wire / checkout codes** → runtime / `graph.edges.wire` only (not a field on product or service rows).
 4. **`kind` on services/features** → cross-provider grouping only. Products have no `kind`. See [docs/id.md](docs/id.md).
 5. **`services[].features`** → each entry is a `features.json` `id`.
@@ -68,10 +67,11 @@ Disambiguation when multiple products share zone + weight: [docs/resolution.md](
 2. `make validate`, then `make format` (or `make quality` for the full local gate).
 3. If hooks regenerate **`porto_data/metadata.json`** or **`docs/kinds.md`**, include those files in the commit.
 4. Commit. Subject prefer ≤50 characters, hard max 72. Optional body after a blank line, wrap at 72. `.githooks/commit-msg` rejects a subject or body line over 72, a body that does not follow a blank line, and a trailing period. Re-run `make install-hooks` once so an existing clone picks up that hook.
+5. Open the pull request into `dev`. When `dev` is green, fast-forward `main` to that SHA.
 
 ## Commands
 
-**Default `porto validate` order:** schema → mappings → markets → addresses → kinds → delivery → graph. Make targets wrap the CLI; use `porto validate --type …` for a single stage.
+**Default `porto validate` order:** schema → mappings → markets → addresses → kinds → delivery → graph → periods. Make targets wrap the CLI; use `porto validate --type …` for a single stage.
 
 | CLI | Purpose |
 | --- | ------- |
@@ -84,6 +84,7 @@ Disambiguation when multiple products share zone + weight: [docs/resolution.md](
 | `porto validate --type delivery` | Zone-scoped **`delivery[]`**, optional **`included_features[]`** / **`indemnity`** |
 | `porto validate --type graph` | `graph.json` (incl. `edges.products`, `edges.marks`) |
 | `porto validate --type graph --analyze` | Verbose graph report |
+| `porto validate --type periods` | Half-open price periods |
 | `porto metadata` | Regenerate `metadata.json` |
 
 | Make | Purpose |
@@ -107,12 +108,12 @@ Hooks may format, validate, lint, types-check, and refresh `metadata.json`. If t
 
 ## Releases
 
-`main` is the integration branch. Packages: npm `@gruncellka/porto-data`, PyPI `gruncellka-porto-data`.
+PRs land on `dev`. Fast-forward `main` to `dev` when `dev` is green. Packages: npm `@gruncellka/porto-data`, PyPI `gruncellka-porto-data`.
 
-1. Integrate on `main`; accumulate `[Unreleased]` in `CHANGELOG.md`. Do not tag while feature work is still landing.
-2. Cut `release/X.Y.Z` from stable `main` (CI green).
+1. Integrate on `dev`; accumulate `[Unreleased]` in `CHANGELOG.md`. Do not tag while feature work is still landing.
+2. Fast-forward `main` to `dev`, then cut `release/X.Y.Z` from stable `main` (CI green).
 3. On the release branch: dated changelog; `bump2version` (`tag = False` in `.bumpversion.cfg`; commit `release: vX.Y.Z`); `make metadata`; `make quality` and `make test-cov`.
 4. Tag `vX.Y.Z` manually; push branch and tag. Tag push triggers `.github/workflows/publish.yml`.
-5. Merge the release branch back to `main`.
+5. Merge the release branch back to `main`, then fast-forward `dev` to `main`.
 
 A direct bump + tag on `main` is acceptable only for small, isolated fixes when no other PRs are in flight.

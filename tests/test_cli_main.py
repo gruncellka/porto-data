@@ -112,6 +112,15 @@ class TestMainFunction:
             assert result == 0
             mock_validate_kinds.assert_called_once()
 
+    @patch("cli.commands.validate.validate_periods_cmd")
+    def test_main_validate_periods(self, mock_validate_periods):
+        """Test main with validate --type periods."""
+        mock_validate_periods.return_value = 0
+        with patch("sys.argv", ["porto", "validate", "--type", "periods"]):
+            result = main()
+            assert result == 0
+            mock_validate_periods.assert_called_once()
+
     @patch("cli.commands.validate.validate_delivery_cmd")
     def test_main_validate_delivery(self, mock_validate_delivery):
         """Test main with validate --type delivery."""

@@ -261,14 +261,11 @@ class TestServicePriceConsistency:
     @pytest.mark.parametrize(
         "service_effective_to,price_effective_to,should_pass,error_keywords",
         [
-            # Both have matching effective_to - should pass
+            # A service life and a price life are independent.
             ("2024-12-31", "2024-12-31", True, []),
-            # Both are active (no effective_to) - should pass
             (None, None, True, []),
-            # Price has effective_to but service doesn't - should fail
-            (None, "2024-12-31", False, ["effective_to", "discontinued"]),
-            # Mismatched dates - should fail
-            ("2024-12-30", "2024-12-31", False, ["match", "effective_to"]),
+            (None, "2024-12-31", True, []),
+            ("2024-12-30", "2024-12-31", True, []),
         ],
     )
     def test_service_price_consistency_scenarios(

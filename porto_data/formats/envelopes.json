@@ -117,7 +117,7 @@
         {
           "sheet": "A4",
           "fold": "flat",
-          "description": "One or more unfolded A4 sheets; carrier max thickness applies"
+          "description": "One or more unfolded A4 sheets"
         },
         {
           "sheet": "A5",

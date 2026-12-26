@@ -24,6 +24,7 @@ Examples:
   porto validate --type delivery         Zone delivery SLAs on products.json
   porto validate --type graph        Validate provider graph.json
   porto validate --type graph --analyze  Detailed graph analysis
+  porto validate --type periods      Half-open price periods
   porto metadata                      Generate metadata.json
         """,
     )
@@ -42,6 +43,7 @@ Examples:
             "kinds",
             "delivery",
             "graph",
+            "periods",
         ],
         default=None,
         help="Type of validation to run (omit to run all)",
@@ -72,6 +74,7 @@ def main() -> int:
             validate_kinds,
             validate_mappings,
             validate_markets_cmd,
+            validate_periods_cmd,
             validate_schema,
         )
 
@@ -83,6 +86,7 @@ def main() -> int:
             "kinds",
             "delivery",
             "graph",
+            "periods",
         ):
             parser.print_help()
             return 1
@@ -100,6 +104,8 @@ def main() -> int:
             return validate_delivery_cmd()
         if args.type == "graph":
             return validate_graph(analyze=args.analyze)
+        if args.type == "periods":
+            return validate_periods_cmd()
         else:
             # no --type: validate everything
             return validate_all()

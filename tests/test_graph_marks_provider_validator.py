@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Graph validator: marks catalog, edges.marks, provider rules, lookup edge cases."""
+"""Graph validator: marks catalog, edges.marks, lookup edge cases."""
 
 from __future__ import annotations
 
@@ -7,10 +7,6 @@ from pathlib import Path
 
 from scripts.validators.base import ValidationResults
 from scripts.validators.graph import GraphValidator
-from scripts.validators.graph.constants import (
-    PROVIDER_RULE_METRIC_THICKNESS,
-    RULE_KIND_BAND,
-)
 from scripts.validators.graph.edge_access import (
     mark_edges,
     product_edges,
@@ -18,7 +14,6 @@ from scripts.validators.graph.edge_access import (
 )
 from scripts.validators.graph.mark_edges import run_validate_mark_edges
 from scripts.validators.graph.marks_profiles import run_validate_marks_profiles
-from scripts.validators.graph.provider_rules import run_validate_provider_rules
 
 
 def _empty_results() -> ValidationResults:
@@ -665,176 +660,6 @@ class TestMarkEdgesCoverage:
         zones = {"zones": [{"id": "domestic"}]}
         run_validate_mark_edges(r, graph=graph, marks=marks, zones=zones)
         assert any("edges.marks covers all" in c for c in r["correct"])
-
-
-class TestProviderRulesCoverage:
-    def test_doc_none_returns(self) -> None:
-        r = _empty_results()
-        run_validate_provider_rules(
-            r,
-            graph={"provider": "p"},
-            doc=None,
-            product_dict={},
-            service_prices=[],
-            services=None,
-        )
-        assert not r["errors"]
-
-    def test_wrong_file_type(self) -> None:
-        r = _empty_results()
-        doc = {"file_type": "nope", "rules": []}
-        run_validate_provider_rules(
-            r, graph={"provider": "p"}, doc=doc, product_dict={}, service_prices=[], services={}
-        )
-        assert any("provider_rules" in e for e in r["errors"])
-
-    def test_provider_mismatch(self) -> None:
-        r = _empty_results()
-        doc = {"file_type": "provider_rules", "provider": "x", "rules": []}
-        run_validate_provider_rules(
-            r,
-            graph={},
-            doc=doc,
-            product_dict={},
-            service_prices=[],
-            services={"services": []},
-        )
-        assert any("path-implied" in e for e in r["errors"])
-
-    def test_rules_not_list(self) -> None:
-        r = _empty_results()
-        doc = {"file_type": "provider_rules", "provider": "p", "rules": {}}
-        run_validate_provider_rules(
-            r,
-            graph={"provider": "p"},
-            doc=doc,
-            product_dict={},
-            service_prices=[],
-            services={"services": []},
-        )
-        assert any("array" in e for e in r["errors"])
-
-    def test_thickness_requires_mm(self) -> None:
-        r = _empty_results()
-        doc = {
-            "file_type": "provider_rules",
-            "provider": "p",
-            "unit": {"thickness": "in"},
-            "rules": [
-                {
-                    "id": "r1",
-                    "kind": RULE_KIND_BAND,
-                    "metric": PROVIDER_RULE_METRIC_THICKNESS,
-                    "product_ids": [],
-                    "service_id": "s1",
-                    "min_exclusive": 0,
-                    "max_inclusive": 1,
-                }
-            ],
-        }
-        run_validate_provider_rules(
-            r,
-            graph={"provider": "p"},
-            doc=doc,
-            product_dict={"p1": {"id": "p1"}},
-            service_prices=[{"service_id": "s1"}],
-            services={"services": [{"id": "s1"}]},
-        )
-        assert any("mm" in e for e in r["errors"])
-
-    def test_rule_shape_and_refs(self) -> None:
-        r = _empty_results()
-        base_rule = {
-            "kind": RULE_KIND_BAND,
-            "metric": PROVIDER_RULE_METRIC_THICKNESS,
-            "min_exclusive": 0,
-            "max_inclusive": 2,
-        }
-        doc = {
-            "file_type": "provider_rules",
-            "provider": "p",
-            "unit": {"thickness": "mm"},
-            "rules": [
-                "bad",
-                {"id": "k1", "kind": "other"},
-                {
-                    "id": "m1",
-                    **base_rule,
-                    "metric": "width",
-                },
-                {
-                    "id": "pid",
-                    **base_rule,
-                    "product_ids": ["missing"],
-                    "service_id": "ghost",
-                },
-                {
-                    "id": "warn",
-                    **base_rule,
-                    "product_ids": ["p1"],
-                    "service_id": "s1",
-                },
-                {
-                    "id": "badnum",
-                    **base_rule,
-                    "product_ids": [],
-                    "service_id": "s1",
-                    "min_exclusive": "x",
-                    "max_inclusive": 1,
-                },
-                {
-                    "id": "range",
-                    **base_rule,
-                    "product_ids": [],
-                    "service_id": "s1",
-                    "min_exclusive": 2,
-                    "max_inclusive": 1,
-                },
-            ],
-        }
-        run_validate_provider_rules(
-            r,
-            graph={"provider": "p"},
-            doc=doc,
-            product_dict={"p1": {"id": "p1"}},
-            service_prices=[],
-            services={"services": [{"id": "s1"}]},
-        )
-        assert any("object" in e for e in r["errors"])
-        assert any("unsupported kind" in e for e in r["errors"])
-        assert any("unsupported metric" in e for e in r["errors"])
-        assert any("unknown product_id" in e for e in r["errors"])
-        assert any("unknown service_id" in e for e in r["errors"])
-        assert any("service_prices" in w for w in r["warnings"])
-        assert any("numbers" in e for e in r["errors"])
-        assert any("min_exclusive" in e for e in r["errors"])
-
-    def test_success_correct_message(self) -> None:
-        r = _empty_results()
-        doc = {
-            "file_type": "provider_rules",
-            "unit": {"thickness": "mm"},
-            "rules": [
-                {
-                    "id": "ok",
-                    "kind": RULE_KIND_BAND,
-                    "metric": PROVIDER_RULE_METRIC_THICKNESS,
-                    "product_ids": ["p1"],
-                    "service_id": "s1",
-                    "min_exclusive": 0,
-                    "max_inclusive": 1,
-                }
-            ],
-        }
-        run_validate_provider_rules(
-            r,
-            graph={"provider": "p"},
-            doc=doc,
-            product_dict={"p1": {"id": "p1"}},
-            service_prices=[{"service_id": "s1"}],
-            services={"services": [{"id": "s1"}]},
-        )
-        assert any("rules.json references" in c for c in r["correct"])
 
 
 class TestGraphValidatorBuildLookupEarlyReturn:

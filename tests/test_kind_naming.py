@@ -31,7 +31,7 @@ class TestKindNamingPolicy:
         assert errors == []
 
     def test_one_word_kinds_are_single_token(self) -> None:
-        one_word = {"registered", "tracking", "insurance", "thickness"}
+        one_word = {"registered", "tracking", "insurance"}
         for kind in one_word:
             assert kind_word_count(kind) == 1
             assert validate_kind_token(kind) == []

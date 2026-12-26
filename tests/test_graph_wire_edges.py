@@ -351,6 +351,30 @@ class TestRunValidateWireEdges:
         )
         assert any("duplicate wire base" in e and "p1 vs p2" in e for e in r["errors"])
 
+    def test_same_base_on_different_products_across_dates_is_allowed(self) -> None:
+        r = _results()
+        graph = _wire_graph()
+        graph["edges"]["products"]["p2"] = {"zones": ["domestic"], "weight_tiers": ["W1"]}
+        graph["edges"]["wire"]["internetmarke"]["p1"]["domestic"] = {
+            "base": [
+                {"code": 10001, "effective_from": "2026-01-01", "effective_to": "2027-01-01"},
+                "skip",
+            ]
+        }
+        graph["edges"]["wire"]["internetmarke"]["p2"] = {
+            "domestic": {
+                "base": [{"code": 10001, "effective_from": "2027-01-01", "effective_to": None}]
+            }
+        }
+        run_validate_wire_edges(
+            r,
+            graph=graph,
+            product_dict={"p1": {"id": "p1"}, "p2": {"id": "p2"}},
+            services_by_id={},
+            graph_service_ids=set(),
+        )
+        assert r["errors"] == []
+
 
 class TestGraphValidatorValidateWireEdges:
     def test_validate_wire_edges_noop_when_graph_unloaded(self) -> None:

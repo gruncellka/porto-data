@@ -21,6 +21,7 @@
 | `native_id` on product/service rows | `edges.wire` |
 | Compose blocks in `layouts.json` | `formats/addresses.json` |
 | `city` on address forms | `locality` (UPU) |
+| product `format` / pack thickness / `rules.json` | `envelope_ids` + weight tiers; no thickness kind |
 
 ## Severity
 
@@ -99,7 +100,7 @@ If new/changed code adds `TODO` or `FIXME` without an issue reference (`#123`, `
 
 ## Data consistency and resolution
 
-These rules align reviews with validators under `scripts/validators/` and **`make validate`** (same order as **`porto validate`**: schema → mappings → markets → addresses → kinds → delivery → graph). Graph logic lives in package **`scripts/validators/graph/`** (not a single `graph.py` file).
+These rules align reviews with validators under `scripts/validators/` and **`make validate`** (same order as **`porto validate`**: schema → mappings → markets → addresses → kinds → delivery → graph → periods). Graph logic lives in package **`scripts/validators/graph/`** (not a single `graph.py` file).
 
 ### 9) Graph uses `edges` and `services`, not legacy keys (blocking)
 
@@ -239,10 +240,10 @@ If a PR adds or restores layout or format fields that describe **addressing work
 
 ### 27) Cross-layer identifier misuse (blocking)
 
-If a PR uses **`kind`** (or other cross-provider tokens) in **`graph.json`**, **`prices/*.json`**, or **`rules.json`** keys/refs where catalog **`id`** is required — or conflates **`mark_profile`** ids / **zone** ids with **`kind`** without updating `docs/identity.md`:
+If a PR uses **`kind`** (or other cross-provider tokens) in **`graph.json`** or **`prices/*.json`** keys/refs where catalog **`id`** is required — or conflates **`mark_profile`** ids / **zone** ids with **`kind`** without updating `docs/identity.md`:
 
 - **Title:** `Wrong identifier layer in catalog wiring`
-- **Body:** `graph, prices, rules: catalog product_id / service_id only. kind is consumer intent on services/features. mark_profile and zone are separate namespaces. See docs/identity.md.`
+- **Body:** `graph and prices: catalog product_id / service_id only. kind is consumer intent on services/features. mark_profile and zone are separate namespaces. See docs/identity.md.`
 - **Labels:** `data`, `resolution`, `consistency`
 
 ### 28) New schema field without clear owning layer (non-blocking)
@@ -282,11 +283,11 @@ If a PR adds **`lane`**, **`priority`**, **`economy`**, or similar interpreter e
 If a PR adds or changes **`products.json`** and:
 
 - any La Poste **`lettre_recommandee_*`** row lacks **`indemnity`**, or a non-recommandée La Poste row sets **`indemnity`**, or **`indemnity.tier`** does not match the product id (R1/R2/R3), or
-- two products share the same **`(zone, weight_tier)`** graph edge and identical resolution fingerprint (`delivery[]` sig, **`indemnity.tier`**, **`included_features`**, **`tracking`**), or
+- two products share the same **`(zone, weight_tier)`** graph edge and identical resolution fingerprint (`delivery[]` sig, **`indemnity.tier`**, **`included_features`**, **`tracking`**, **`envelope_ids`**, product dates, full graph `weight_tiers`), or
 - **`included_features[]`** references an id missing from provider **`features.json`**:
 
 - **Title:** `Product resolution facts invalid or ambiguous twins`
-- **Body:** `Recommandée must carry indemnity; twins must differ on delivery, indemnity.tier, included_features, or tracking. CI: porto validate --type delivery. See docs/resolution.md § Candidate enrichment.`
+- **Body:** `Recommandée must carry indemnity; twins must differ on delivery, indemnity.tier, included_features, tracking, envelope_ids, dates, or graph weight tiers. Overlapping live cells can still be runtime-ambiguous, as with 2027 Midibrief vs Großbrief. CI: porto validate --type delivery. See docs/resolution.md.`
 - **Labels:** `data`, `consistency`, `resolution`
 
 ### 33) Execution manifest vs wire tables (blocking)

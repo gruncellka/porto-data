@@ -25,13 +25,13 @@ Many-to-one is expected (`einschreiben` and `einschreiben_einwurf` both `registe
 
 ### Service kinds
 
-`registered`, `registered_return_receipt`, `tracking`, `insurance`, `return_receipt`, `thickness`, `acceptance_proof`, `delivery_proof`
+`registered`, `registered_return_receipt`, `tracking`, `insurance`, `return_receipt`, `acceptance_proof`, `delivery_proof`
 
 La Poste recommandée is a **product** with features/indemnity, not service `registered`.
 
 ### Feature kinds
 
-`tracking`, `acceptance_proof`, `recipient_signature`, `return_receipt`, `delivery_proof`, `thickness`
+`tracking`, `acceptance_proof`, `recipient_signature`, `return_receipt`, `delivery_proof`
 
 ## Products
 
@@ -45,7 +45,7 @@ Ukrposhta: `lyst_standartnyi` and `dokument` are two product ids; filter by enve
 |-------|------------|
 | Catalog identity | concrete `id` |
 | Cross-provider intent (services/features) | `kind` |
-| graph, prices, rules, `services[].features[]` | concrete `id` |
+| graph, prices, `services[].features[]` | concrete `id` |
 | Carrier API | runtime wire codes (not a catalog field) |
 
 `kind` values must match `kinds.schema.json`. Extend the enum only with semver-major review.

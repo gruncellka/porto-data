@@ -8,9 +8,10 @@ Reference for **reconciling JSON with official letter/postcard tariffs** (not a 
 
 | Field | Value |
 |-------|--------|
-| Last checked (UTC) | 2026-06-21 |
+| Last checked (UTC) | 2026-12-25 |
 | Confidence | **verified** — domestic + international letter ladder + Einschreiben surcharges |
-| Tariff period | Prices fixed **2025-01-01** through **2026-12-31** (Bundesnetzagentur); JSON `effective_from`: **2026-01-01** |
+| Tariff period | 2026 rows run from **2026-01-01** until **2027-01-01**. |
+| 2027-01-01 | Checked 2026-12-25. Bundesnetzagentur provisionally approved the 2027 prices on 2026-12-18. Domestic Standardbrief 115, Kompaktbrief 125, Großbrief 235, Maxibrief 500. International Standardbrief 145, Kompaktbrief 210, Midibrief 380, Großbrief 680. International Maxibrief ends. National Einschreiben stays unchanged. International Einschreiben is 395. The approval is provisional until the spring 2027 decision. |
 
 ---
 
@@ -67,13 +68,17 @@ Reference for **reconciling JSON with official letter/postcard tariffs** (not a 
 
 ---
 
-## Official snapshots (€ — from deutschepost.de, 2026)
+## Official snapshots (€ — from deutschepost.de)
 
-**Domestic:** Standard / Postkarte **0,95** · Kompakt **1,10** · Groß **1,80** · Maxi **2,90**.
+**2026 domestic:** Standard / Postkarte **0,95** · Kompakt **1,10** · Groß **1,80** · Maxi **2,90**.
 
-**International (worldwide):** Standard / Postkarte **1,25** · Kompakt **1,80** · Groß **3,30** · Maxi **6,50** · heavy Maxi (1,001–2,000 g) **17,00**.
+**2026 international (worldwide):** Standard / Postkarte **1,25** · Kompakt **1,80** · Groß **3,30** · Maxi **6,50** · heavy Maxi (1,001–2,000 g) **17,00**.
 
-**Einschreiben (add to base):** Einwurf **+2,35** · standard **+2,65** domestic / **+3,70** international (`zone_1_eu` / `zone_2_europe` / `world`) · Rückschein **+4,85**.
+**2027 domestic:** Standard **1,15** · Kompakt **1,25** · Groß **2,35** · Maxi **5,00**.
+
+**2027 international:** Standard **1,45** · Kompakt **2,10** · Midi **3,80** · Groß **6,80**. International Maxibrief ends.
+
+**Einschreiben (add to base):** Einwurf **+2,35** · standard **+2,65** domestic / **+3,70** international through 2026-12-31, then **+3,95** from 2027-01-01 · Rückschein **+4,85**.
 
 ---
 
@@ -81,15 +86,16 @@ Reference for **reconciling JSON with official letter/postcard tariffs** (not a 
 
 | `product_id` | Domestic | International (`zone_1_eu`, `zone_2_europe`, `world`) | Notes |
 |--------------|---------:|--------------------------------------------------------:|-------|
-| `standardbrief` | 95 | 125 | W0020 |
-| `kompaktbrief` | 110 | 180 | W0050 |
-| `grossbrief` | 180 | 330 | W0500 |
-| `maxibrief` | 290 | 650 | W1000 (501–1000 g) |
-| `maxibrief_ausland` | — | 1700 | Abroad only, W2000 (1001–2000 g) |
+| `standardbrief` | 95, then 115 from 2027-01-01 | 125, then 145 from 2027-01-01 | W0020 |
+| `kompaktbrief` | 110, then 125 from 2027-01-01 | 180, then 210 from 2027-01-01 | W0050 |
+| `grossbrief` | 180, then 235 from 2027-01-01 | 330, then 680 from 2027-01-01 | W0500, and W1000 from 2027-01-01 |
+| `midibrief` | — | 380 from 2027-01-01 | International only, W0500 |
+| `maxibrief` | 290, then 500 from 2027-01-01 | 650 until 2027-01-01 | W1000; domestic W2000 from 2027-01-01 |
+| `maxibrief_ausland` | — | 1700 until 2027-01-01 | Abroad only, W2000 (1001–2000 g) |
 
 **`service_prices` (cents):** `einschreiben` 265 domestic / 370 international (`zone_1_eu`, `zone_2_europe`, `world`) · `einschreiben_einwurf` 235 · `einschreiben_rueckschein` 485 · `zusatzversicherung` 250.
 
-**Graph:** weight tiers in official ladder must appear in **`edges`**; prices via `dependencies` + `prices/products.json` / `prices/services.json`.
+**Graph:** weight tiers in official ladder must appear in **`edges`**; prices via `dependencies` + `prices/products.json` / `prices/services.json`. Product and mark edges stay undated. Internetmarke codes follow PPL 6.1 from 2027-01-01: Midibrief International `10051` / Einschreiben `11056`; Großbrief International `10071` / `11076`. Those two codes belonged to Großbrief and Maxibrief International in 2026, so the international wire rows are dated. Domestic codes stay `1` / `11` / `21` / `31`.
 
 ---
 

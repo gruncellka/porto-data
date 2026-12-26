@@ -55,14 +55,12 @@ def _validate_product_edge(
     link_zones = set(edge_data.get("zones", []))
     link_weight_tiers = set(edge_data.get("weight_tiers", []))
     product_zones = set(product.get("zones", []))
-    product_weight_tier = product.get("weight_tier")
 
     _validate_product_zones(results, product_id, link_zones, product_zones, zone_ids=zone_ids)
     _validate_product_weight_tiers(
         results,
         product_id,
         link_weight_tiers,
-        product_weight_tier,
         weight_tier_ids=weight_tier_ids,
         product_prices=product_prices,
     )
@@ -97,7 +95,6 @@ def _validate_product_weight_tiers(
     results: ValidationResults,
     product_id: str,
     link_weight_tiers: set[str],
-    product_weight_tier: str | None,
     *,
     weight_tier_ids: set[str],
     product_prices: list[dict[str, Any]],
@@ -112,16 +109,6 @@ def _validate_product_weight_tiers(
     price_weight_tiers = {
         p["weight_tier"] for p in product_prices if p.get("product_id") == product_id
     }
-
-    if product_weight_tier and product_weight_tier in link_weight_tiers:
-        results["correct"].append(
-            f"Product '{product_id}': weight_tier '{product_weight_tier}' is in edges"
-        )
-    elif product_weight_tier:
-        results["fixes_needed"].append(
-            f"Product '{product_id}': weight_tier '{product_weight_tier}' from product "
-            f"not in edges {sorted(link_weight_tiers)}"
-        )
 
     missing_tiers = price_weight_tiers - link_weight_tiers
     if missing_tiers:
@@ -149,10 +136,17 @@ def _validate_price_coverage(
                 and p.get("weight_tier") == weight_tier
                 for p in product_prices
             )
-            if not matching_price:
-                results["warnings"].append(
-                    f"No price found for product '{product_id}', zone '{zone}', weight_tier '{weight_tier}'"
-                )
+            if matching_price:
+                continue
+            tier_priced_elsewhere = any(
+                p.get("product_id") == product_id and p.get("weight_tier") == weight_tier
+                for p in product_prices
+            )
+            if tier_priced_elsewhere:
+                continue
+            results["warnings"].append(
+                f"No price found for product '{product_id}', zone '{zone}', weight_tier '{weight_tier}'"
+            )
 
 
 def run_validate_products_in_edges(

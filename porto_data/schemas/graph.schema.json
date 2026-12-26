@@ -213,8 +213,8 @@
     }
   },
   "definitions": {
-    "wire_code": {
-      "description": "Operator adapter wire identifier (integer productCode or string catalog key). null = TBD until catalog harvest.",
+    "wire_code_value": {
+      "description": "Operator adapter wire identifier (integer productCode or string catalog key).",
       "oneOf": [
         {
           "type": "integer",
@@ -223,6 +223,49 @@
         {
           "type": "string",
           "minLength": 1
+        }
+      ]
+    },
+    "wire_period": {
+      "type": "object",
+      "required": [
+        "code",
+        "effective_from",
+        "effective_to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/wire_code_value"
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "wire_code": {
+      "description": "Undated adapter code, dated periods when the operator reuses a code, or null until harvest.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/wire_code_value"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/wire_period"
+          }
         },
         {
           "type": "null"

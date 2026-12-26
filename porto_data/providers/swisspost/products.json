@@ -32,6 +32,32 @@
       ]
     },
     {
+      "id": "a_post_midibrief",
+      "name": "A-Post Midibrief",
+      "label": "A-Post Midi Letter",
+      "envelope_ids": [
+        "DL",
+        "C6",
+        "C5"
+      ],
+      "zones": [
+        "domestic"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "mark_type": "stamp",
+      "tracking": "optional",
+      "delivery": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "span": "next",
+          "days_max": 1
+        }
+      ]
+    },
+    {
       "id": "a_post_grossbrief",
       "name": "A-Post Grossbrief",
       "label": "A-Post Large Letter",
@@ -69,6 +95,33 @@
         "domestic"
       ],
       "effective_from": "2026-01-01",
+      "effective_to": null,
+      "mark_type": "stamp",
+      "tracking": "optional",
+      "delivery": [
+        {
+          "zones": [
+            "domestic"
+          ],
+          "span": "within",
+          "days_max": 3,
+          "weekdays": "mon_fri"
+        }
+      ]
+    },
+    {
+      "id": "b_post_midibrief",
+      "name": "B-Post Midibrief",
+      "label": "B-Post Midi Letter",
+      "envelope_ids": [
+        "DL",
+        "C6",
+        "C5"
+      ],
+      "zones": [
+        "domestic"
+      ],
+      "effective_from": "2027-01-01",
       "effective_to": null,
       "mark_type": "stamp",
       "tracking": "optional",
@@ -176,7 +229,7 @@
         "world"
       ],
       "effective_from": "2026-01-01",
-      "effective_to": null,
+      "effective_to": "2027-01-01",
       "mark_type": "stamp",
       "tracking": "none",
       "delivery": [

@@ -8,13 +8,6 @@
       "name": "Sendungsnummer",
       "label": "Tracking number",
       "description": "Electronic tracking number for supported letter products."
-    },
-    {
-      "id": "brief_dicke_band",
-      "kind": "thickness",
-      "name": "Zuschlag Dicke",
-      "label": "Thickness surcharge",
-      "description": "Thickness surcharge when the letter exceeds the standard thickness band."
     }
   ]
 }

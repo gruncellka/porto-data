@@ -96,16 +96,14 @@
                     "string",
                     "null"
                   ],
-                  "format": "date",
-                  "description": "Row valid from this date (ISO 8601). Provider bundles use the catalog baseline (e.g. 2026-01-01) unless superseding rows exist."
+                  "format": "date"
                 },
                 "effective_to": {
                   "type": [
                     "string",
                     "null"
                   ],
-                  "format": "date",
-                  "description": "Null while current; set when a newer price row replaces this amount."
+                  "format": "date"
                 }
               },
               "additionalProperties": false

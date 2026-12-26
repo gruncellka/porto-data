@@ -27,30 +27,12 @@ def _results() -> ValidationResults:
 
 
 class TestGraphEdgesBranches:
-    def test_weight_tier_on_product_missing_from_edges_fixes_needed(self) -> None:
-        r = _results()
-        graph = {
-            "edges": {"products": {"p1": {"zones": ["z1"], "weight_tiers": ["W1"]}}, "marks": {}}
-        }
-        product_dict = {
-            "p1": {"id": "p1", "zones": ["z1"], "weight_tier": "W2"},
-        }
-        run_validate_edges(
-            r,
-            graph=graph,
-            product_dict=product_dict,
-            zone_ids={"z1": {}},
-            weight_tier_ids={"W1", "W2"},
-            product_prices=[],
-        )
-        assert any("not in edges" in f and "W2" in f for f in r["fixes_needed"])
-
     def test_price_weight_tier_not_in_edges_fixes_needed(self) -> None:
         r = _results()
         graph = {
             "edges": {"products": {"p1": {"zones": ["z1"], "weight_tiers": ["W1"]}}, "marks": {}}
         }
-        product_dict = {"p1": {"id": "p1", "zones": ["z1"], "weight_tier": "W1"}}
+        product_dict = {"p1": {"id": "p1", "zones": ["z1"]}}
         product_prices = [{"product_id": "p1", "zone": "z1", "weight_tier": "W9"}]
         run_validate_edges(
             r,
@@ -70,7 +52,7 @@ class TestGraphEdgesBranches:
                 "marks": {},
             }
         }
-        product_dict = {"p1": {"id": "p1", "zones": ["z1"], "weight_tier": "W1"}}
+        product_dict = {"p1": {"id": "p1", "zones": ["z1"]}}
         product_prices = [
             {"product_id": "p1", "weight_tier": "W1"},
             {"product_id": "p1", "weight_tier": "W2"},

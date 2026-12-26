@@ -5,7 +5,7 @@
     "version": "0.7.0",
     "description": "Multi-provider postal JSON: operator catalogs, pricing, shared policy (markets, restrictions), and schemas"
   },
-  "generated_at": "2026-08-28T16:33:54.439801Z",
+  "generated_at": "2026-12-26T15:41:16.901829Z",
   "policy": {
     "jurisdictions": {
       "data": {
@@ -51,13 +51,13 @@
     "envelopes": {
       "data": {
         "path": "formats/envelopes.json",
-        "checksum": "d888d5a0734849cc18c3773b3d759aa41c1f727e0bf55562dd954dfa58b453c6",
-        "size": 2872
+        "checksum": "73b5335bab58470cdf54a88970cba0f4fff9a988416bac0358dff4638be76421",
+        "size": 2841
       },
       "schema": {
         "path": "schemas/envelopes.schema.json",
-        "checksum": "81d955169abf33e6e8e20e95f31c619650e7fb1823181acb0b4bedb30f02b534",
-        "size": 3539,
+        "checksum": "b71e1203e185c0c305694c0f7a8b0d10551de92d7180f67b9ca37dece409fb07",
+        "size": 3488,
         "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/envelopes.schema.json"
       }
     },
@@ -121,13 +121,13 @@
       "products": {
         "data": {
           "path": "providers/deutschepost/products.json",
-          "checksum": "0af7b392d1389f92bcaf783cfb47494fbfae93666be3d8cb6ed63649b1cbc80d",
-          "size": 4049
+          "checksum": "b2fdeafb5ae935629a1b6aee6d85eae30f0e533299870325c55e525f13c21fd4",
+          "size": 4511
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "efc3b804d1e7d69d613b070cd4a8e75e1cac2f5db8abb0271afd57951b7b8c94",
-          "size": 9602,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -152,34 +152,34 @@
         },
         "schema": {
           "path": "schemas/services.schema.json",
-          "checksum": "fa5782d113c788e0a6034ff344a2465a1e333967e31d7ba509bad4d6a63f4e37",
-          "size": 3695,
+          "checksum": "52d4913daa809d3c6e4322e9aca17f243f179866ced75797f949700b5fd4734d",
+          "size": 4231,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/services.schema.json"
         }
       },
       "product_prices": {
         "data": {
           "path": "providers/deutschepost/prices/products.json",
-          "checksum": "73c4e67af14111dbf177f2f26e7b603bcb7f4be68f32b6c7724a5aa735f388b5",
-          "size": 4985
+          "checksum": "46311e882e9733c4c6385d5be96720ec24789634bf2d8b836ef9b124f8745c5d",
+          "size": 8654
         },
         "schema": {
           "path": "schemas/product_prices.schema.json",
-          "checksum": "ca5ec56cb9d0b27c6cfc03eaf43289bdc4abb2b2b75d67c4dc09af79603b3005",
-          "size": 3547,
+          "checksum": "8d0ab69d23e7490f77ba8fcc09383d9455b24d19bb69fbbe244170e84dd1cd85",
+          "size": 3278,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/product_prices.schema.json"
         }
       },
       "service_prices": {
         "data": {
           "path": "providers/deutschepost/prices/services.json",
-          "checksum": "b24068ce7089520d14341a84f5e49db850a0e41a2824258b7d1590e58190e6d3",
-          "size": 1734
+          "checksum": "228aa17b823517058360ec6484a6f7c9cbe4dc3e3db445baff5304c28185de74",
+          "size": 2115
         },
         "schema": {
           "path": "schemas/service_prices.schema.json",
-          "checksum": "1518b400613798f094c573c9475f05b0e54bb2ab894be060661deea5328d20ca",
-          "size": 3686,
+          "checksum": "f0a1e71b0c90411196d8ac44574903e0a7aab8b9ef29d620082599df381576fd",
+          "size": 3428,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/service_prices.schema.json"
         }
       },
@@ -212,13 +212,13 @@
       "graph": {
         "data": {
           "path": "providers/deutschepost/graph.json",
-          "checksum": "7ce504e380baf3ef7fe0c068408d1a8ff70185598e3671b6db69f661e39aaa4b",
-          "size": 8301
+          "checksum": "f5f4b84d05934fe3601da6d61d474ebe2e824bac1a5171bb9af3869af7154b3c",
+          "size": 12949
         },
         "schema": {
           "path": "schemas/graph.schema.json",
-          "checksum": "e56becf7afd95fc6ca04429eee9fe96b75e57e29131cd6c50d9564a02093a4be",
-          "size": 7629,
+          "checksum": "e9829deb443198b6f35da3f39c2f67d27ec7f0f632992d04d5ad628a1c06678f",
+          "size": 8561,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/graph.schema.json"
         }
       },
@@ -258,8 +258,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "efc3b804d1e7d69d613b070cd4a8e75e1cac2f5db8abb0271afd57951b7b8c94",
-          "size": 9602,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -284,8 +284,8 @@
         },
         "schema": {
           "path": "schemas/services.schema.json",
-          "checksum": "fa5782d113c788e0a6034ff344a2465a1e333967e31d7ba509bad4d6a63f4e37",
-          "size": 3695,
+          "checksum": "52d4913daa809d3c6e4322e9aca17f243f179866ced75797f949700b5fd4734d",
+          "size": 4231,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/services.schema.json"
         }
       },
@@ -297,8 +297,8 @@
         },
         "schema": {
           "path": "schemas/product_prices.schema.json",
-          "checksum": "ca5ec56cb9d0b27c6cfc03eaf43289bdc4abb2b2b75d67c4dc09af79603b3005",
-          "size": 3547,
+          "checksum": "8d0ab69d23e7490f77ba8fcc09383d9455b24d19bb69fbbe244170e84dd1cd85",
+          "size": 3278,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/product_prices.schema.json"
         }
       },
@@ -310,8 +310,8 @@
         },
         "schema": {
           "path": "schemas/service_prices.schema.json",
-          "checksum": "1518b400613798f094c573c9475f05b0e54bb2ab894be060661deea5328d20ca",
-          "size": 3686,
+          "checksum": "f0a1e71b0c90411196d8ac44574903e0a7aab8b9ef29d620082599df381576fd",
+          "size": 3428,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/service_prices.schema.json"
         }
       },
@@ -349,8 +349,8 @@
         },
         "schema": {
           "path": "schemas/graph.schema.json",
-          "checksum": "e56becf7afd95fc6ca04429eee9fe96b75e57e29131cd6c50d9564a02093a4be",
-          "size": 7629,
+          "checksum": "e9829deb443198b6f35da3f39c2f67d27ec7f0f632992d04d5ad628a1c06678f",
+          "size": 8561,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/graph.schema.json"
         }
       }
@@ -377,8 +377,8 @@
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "efc3b804d1e7d69d613b070cd4a8e75e1cac2f5db8abb0271afd57951b7b8c94",
-          "size": 9602,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
@@ -403,34 +403,34 @@
         },
         "schema": {
           "path": "schemas/services.schema.json",
-          "checksum": "fa5782d113c788e0a6034ff344a2465a1e333967e31d7ba509bad4d6a63f4e37",
-          "size": 3695,
+          "checksum": "52d4913daa809d3c6e4322e9aca17f243f179866ced75797f949700b5fd4734d",
+          "size": 4231,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/services.schema.json"
         }
       },
       "product_prices": {
         "data": {
           "path": "providers/laposte/prices/products.json",
-          "checksum": "f5f1d9fad12c92af351fea507a5e0ea942698025eeb756761af5e3ee8b5ec974",
-          "size": 20708
+          "checksum": "4875334209807ccbb91332c1992da1899358c26fee916bd9809e9c383cc1f37a",
+          "size": 30664
         },
         "schema": {
           "path": "schemas/product_prices.schema.json",
-          "checksum": "ca5ec56cb9d0b27c6cfc03eaf43289bdc4abb2b2b75d67c4dc09af79603b3005",
-          "size": 3547,
+          "checksum": "8d0ab69d23e7490f77ba8fcc09383d9455b24d19bb69fbbe244170e84dd1cd85",
+          "size": 3278,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/product_prices.schema.json"
         }
       },
       "service_prices": {
         "data": {
           "path": "providers/laposte/prices/services.json",
-          "checksum": "3a7475e8b4ac4057b7612d15c39aa3c02360d200878d60c1c056c994e38a002a",
-          "size": 865
+          "checksum": "ca9ac9d1b8a098daf24bf66c49a85da6c6e32131cd8d9940f670ac777d6f3883",
+          "size": 992
         },
         "schema": {
           "path": "schemas/service_prices.schema.json",
-          "checksum": "1518b400613798f094c573c9475f05b0e54bb2ab894be060661deea5328d20ca",
-          "size": 3686,
+          "checksum": "f0a1e71b0c90411196d8ac44574903e0a7aab8b9ef29d620082599df381576fd",
+          "size": 3428,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/service_prices.schema.json"
         }
       },
@@ -468,8 +468,8 @@
         },
         "schema": {
           "path": "schemas/graph.schema.json",
-          "checksum": "e56becf7afd95fc6ca04429eee9fe96b75e57e29131cd6c50d9564a02093a4be",
-          "size": 7629,
+          "checksum": "e9829deb443198b6f35da3f39c2f67d27ec7f0f632992d04d5ad628a1c06678f",
+          "size": 8561,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/graph.schema.json"
         }
       }
@@ -488,37 +488,24 @@
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/marks.schema.json"
         }
       },
-      "rules": {
-        "data": {
-          "path": "providers/swisspost/rules.json",
-          "checksum": "0b4abf672d5ded66811420e793998bea1bbc6e41a52f18f5be906b36d49d7f7e",
-          "size": 685
-        },
-        "schema": {
-          "path": "schemas/rules.schema.json",
-          "checksum": "d05f7fbf348f9340bb3aed94e7723f314c5f639cc91a37aeccd73a2619cf20fe",
-          "size": 3290,
-          "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/rules.schema.json"
-        }
-      },
       "products": {
         "data": {
           "path": "providers/swisspost/products.json",
-          "checksum": "30377a126af269d27a874ad0091b57120be73f57ae9ace80fbdfa88a6e3faf25",
-          "size": 4069
+          "checksum": "a85068018d10aeff7fb7278df2b3646bf6d8080bc40e711a0add706ec4375949",
+          "size": 5140
         },
         "schema": {
           "path": "schemas/products.schema.json",
-          "checksum": "efc3b804d1e7d69d613b070cd4a8e75e1cac2f5db8abb0271afd57951b7b8c94",
-          "size": 9602,
+          "checksum": "39b676f760046351c4a7201bd3ebbf5dd604f4b803d380dbb15d2f93173c08f1",
+          "size": 8937,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/products.schema.json"
         }
       },
       "features": {
         "data": {
           "path": "providers/swisspost/features.json",
-          "checksum": "ede3203e4d2042c7854fb84a3647226a31c865abfbdbe164b4dfff3d0ffae420",
-          "size": 632
+          "checksum": "a3fb7e6ff78f3acab6bc2b7398ad7820747499d17052e2e6160cf448a342b3e4",
+          "size": 394
         },
         "schema": {
           "path": "schemas/features.schema.json",
@@ -530,39 +517,39 @@
       "services": {
         "data": {
           "path": "providers/swisspost/services.json",
-          "checksum": "053a35c8944b7f8c26ca10a9fa32e328bb3b18df6a7a609ad5b8eb0a83f8e37a",
-          "size": 940
+          "checksum": "e5850199903eab9839b1ba6029250790c80089926d5e5de6fcdd222ef69a939c",
+          "size": 571
         },
         "schema": {
           "path": "schemas/services.schema.json",
-          "checksum": "fa5782d113c788e0a6034ff344a2465a1e333967e31d7ba509bad4d6a63f4e37",
-          "size": 3695,
+          "checksum": "52d4913daa809d3c6e4322e9aca17f243f179866ced75797f949700b5fd4734d",
+          "size": 4231,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/services.schema.json"
         }
       },
       "product_prices": {
         "data": {
           "path": "providers/swisspost/prices/products.json",
-          "checksum": "2b84075e9499ca26c75e3c31f6643f1ffc0b78cc3feee8674e52bcf17e48d119",
-          "size": 7475
+          "checksum": "6421aabb6d6516ca193da34a4e09d5da9d9db55264e3b617207e7e7a8e20679e",
+          "size": 14430
         },
         "schema": {
           "path": "schemas/product_prices.schema.json",
-          "checksum": "ca5ec56cb9d0b27c6cfc03eaf43289bdc4abb2b2b75d67c4dc09af79603b3005",
-          "size": 3547,
+          "checksum": "8d0ab69d23e7490f77ba8fcc09383d9455b24d19bb69fbbe244170e84dd1cd85",
+          "size": 3278,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/product_prices.schema.json"
         }
       },
       "service_prices": {
         "data": {
           "path": "providers/swisspost/prices/services.json",
-          "checksum": "e99690ef2213c83780aacb56eeea7afd3a065e564e67ff6935c4a28a1aef56d3",
-          "size": 642
+          "checksum": "d78f0e302e7d416a76fbfab97e919e1efda6b2d5428f42bf3c301409fdbaf021",
+          "size": 575
         },
         "schema": {
           "path": "schemas/service_prices.schema.json",
-          "checksum": "1518b400613798f094c573c9475f05b0e54bb2ab894be060661deea5328d20ca",
-          "size": 3686,
+          "checksum": "f0a1e71b0c90411196d8ac44574903e0a7aab8b9ef29d620082599df381576fd",
+          "size": 3428,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/service_prices.schema.json"
         }
       },
@@ -595,13 +582,13 @@
       "graph": {
         "data": {
           "path": "providers/swisspost/graph.json",
-          "checksum": "c002cf2461ff205cdda16d0cd4d222a0a8f1a7864df4609f41e756c8de283035",
-          "size": 6085
+          "checksum": "cc1ff69614eab9065ad0e4f9aebd9db92ab06886b3e9f704780798c70843fff3",
+          "size": 6481
         },
         "schema": {
           "path": "schemas/graph.schema.json",
-          "checksum": "e56becf7afd95fc6ca04429eee9fe96b75e57e29131cd6c50d9564a02093a4be",
-          "size": 7629,
+          "checksum": "e9829deb443198b6f35da3f39c2f67d27ec7f0f632992d04d5ad628a1c06678f",
+          "size": 8561,
           "url": "https://raw.githubusercontent.com/gruncellka/porto-data/refs/heads/main/porto_data/schemas/graph.schema.json"
         }
       }
@@ -615,8 +602,8 @@
     "mappings": {
       "data": {
         "path": "mappings.json",
-        "checksum": "3e36c6370d481b905442e7e17ac41767decf8611558723e115d350d851c798a6",
-        "size": 3770
+        "checksum": "4ae470020a4d419e1e63659c022ad2e56007339b6e0bc8762c91bba5b908f4a0",
+        "size": 3699
       },
       "schema": {
         "path": "schemas/mappings.schema.json",

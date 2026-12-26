@@ -4,9 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- 2027 successor prices for Deutsche Post, La Poste, and Swiss Post, including midibrief and Großbrief `W1000`. Ukrposhta retail prices stay open.
+- Catalog price snapshots and clock tests for 2026-12-31 and 2027-01-01.
+
+### Changed
+
+- Product ids stay stable. Half-open provider dates on product and price decide availability. Graph edges stay undated.
+- Swiss Post `W0100` and international Maxibrief end on 2027-01-01.
+- Deutsche Post Großbrief keeps `B4`. Matrix docs match `envelope_ids`. Midibrief International Internetmarke codes are `10051` / `11056`. International Großbrief codes move to `10071` / `11076` on 2027-01-01, so those wire rows are dated.
+- Product `format` thickness and Swiss `zuschlag_dicke` leave the catalog. Envelope face stays on `envelope_ids`. Weight stays on graph tiers, `weights.json`, and dated prices. Product `weight_tier` is gone.
+- Unused `rules.json` schema, validator, and loader helpers leave with the thickness surcharge.
+- Unused `thickness` service and feature kinds leave `kinds.schema.json`.
+
 ### Docs
 
 - Clearance hub: DE Frankierzone 74×40 verified; IM sizes measured; clearance omitted; no catalog invent.
+- Resolution uses the provider date. Date-interval wording is not repeated in schemas and tariff notes.
 
 ## [0.7.0] - 2026-08-28
 

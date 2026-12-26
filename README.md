@@ -5,7 +5,20 @@
 
 **Porto Data** is **JSON + schemas** for national postal operators under one shared layout and vocabulary. Published on **npm** and **PyPI** with the **same** `porto_data/` tree on every platform.
 
-Supported providers: **Deutsche Post**, **Ukrposhta**, **La Poste**, **Swiss Post**. Per-provider notes: [docs/providers/](docs/providers/).
+Supported providers: **Deutsche Post**, **Ukrposhta**, **La Poste**, **Swiss Post**. Per-provider notes: [docs/providers/](docs/providers/). Method: [docs/tariffs.md](docs/tariffs.md).
+
+## Tariff cycles
+
+`effective_from` is included. `effective_to` is the first date the row is gone. A null `effective_to` stays open. The provider date selects the row.
+
+| Provider | Zone | Current effective dates | Next confirmed change | Mark purchase |
+| --- | --- | --- | --- | --- |
+| deutschepost | Europe/Berlin | 2026-01-01 to 2027-01-01 | 2027-01-01, provisional approval | Internetmarke |
+| laposte | Europe/Paris | 2026-01-01 to 2027-01-01 | 2027-01-01 | none |
+| swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01 | 2027-01-01, prices and midi letters | none |
+| ukrposhta | Europe/Kyiv | domestic 2026-01-01, open; international 2026-04-01, open | none | none |
+
+Only Deutsche Post has integrated mark purchase. La Poste, Swiss Post, and Ukrposhta do not.
 
 Shared **[policy](docs/policy.md)** and **[formats](docs/formats.md)** live at the bundle root; each provider’s catalog lives under **`providers/<id>/`** (products, services, prices, zones, weights, features, **`graph.json`**).
 

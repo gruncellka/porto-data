@@ -24,7 +24,8 @@ This catalog models **letters only** — no parcels, postcards, personal-deliver
 |-------|--------|
 | Last checked (UTC) | 2026-06-21 |
 | Confidence | **verified** — domestic + international **letters** (in-scope products and services above) |
-| Baseline | `effective_from` **2026-01-01** (domestic); international letter rows **2026-04-01** |
+| Baseline | `effective_from` **2026-01-01** (domestic); international letter rows **2026-04-01**. Both open. |
+| 2027-01-01 | Checked 2026-12-25. The operator page still shows 24 UAH up to 50 g, 72 UAH from 50 g to 2 kg, and document letter 55 UAH. NKEK resolution 509 is a ceiling. A ceiling is not a retail price. The open rows stay. |
 
 ---
 

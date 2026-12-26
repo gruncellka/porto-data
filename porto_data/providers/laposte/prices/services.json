@@ -22,6 +22,11 @@
         {
           "amount": 145,
           "effective_from": "2026-01-01",
+          "effective_to": "2027-01-01"
+        },
+        {
+          "amount": 150,
+          "effective_from": "2027-01-01",
           "effective_to": null
         }
       ]

@@ -8,7 +8,8 @@ Reference for **reconciling JSON with official letter tariffs** (not a legal tar
 
 | Field | Value |
 |-------|--------|
-| Last checked (UTC) | 2026-06-21 |
+| Last checked (UTC) | 2026-12-25 |
+| 2027-01-01 | Checked 2026-12-25. Official 2027 grids are on laposte.fr. Lettre verte 20 g is 167. The successor rows start on 2027-01-01. Avis de réception national is 150. Option suivi stays 50. |
 | Confidence | **verified** — Lettre verte / suivie / Services Plus ladders + recommandée products spot-checked vs laposte.fr 2026 |
 | Baseline | `effective_from`: **2026-01-01** (tarifs from **2026-01-01** métropole) |
 
@@ -113,17 +114,17 @@ Source: [laposte.fr tarif recommandée](https://www.laposte.fr/tarif-lettre-reco
 
 ---
 
-## In-repo alignment (`effective_from`: `2026-01-01`, amounts in **cents**)
+## In-repo alignment (amounts in **cents**)
 
 | `product_id` | Domestic | International |
 |--------------|----------|-----------------|
-| `lettre_verte` | W0020…W2000 → **152, 310, 524, 741, 929, 1114** | — (France-only in data) |
-| `lettre_verte_suivie` | **202, 360, 574, 791, 979, 1164** | **505, 765, …, 3450** on `zone_1_eu`, `zone_2_europe`, `world` |
-| `lettre_services_plus` | **347, 457, 578, 810, 1035, 1201** | — |
-| `lettre_recommandee_r_un` / `r_deux` / `r_trois` | R1–R3 table | — |
+| `lettre_verte` | W0020 152, then **167** from 2027-01-01 | — (France-only in data) |
+| `lettre_verte_suivie` | W0020 202, then **217** from 2027-01-01 | W0020 505, then **525**; W1000 stays **3450**; W2000 **3450**, then **4680** |
+| `lettre_services_plus` | W0020 347, then **367** from 2027-01-01 | — |
+| `lettre_recommandee_r_un` / `r_deux` / `r_trois` | R1 W0020 611, then **647** | — |
 | `lettre_recommandee_internationale_r_un` | — | R1 × zones |
 
-**Services (examples):** `option_suivi` 50 · `avis_de_reception_national` 145 · `avis_de_reception_international` 150.
+**Services (examples):** `option_suivi` 50 · `avis_de_reception_national` 145, then **150** from 2027-01-01 · `avis_de_reception_international` 150.
 
 ---
 

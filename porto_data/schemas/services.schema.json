@@ -36,7 +36,7 @@
           "id": {
             "type": "string",
             "pattern": "^[a-z_]+$",
-            "description": "Concrete provider-scoped service id. Graph, prices, and rules use this — the only identifier."
+            "description": "Concrete provider-scoped service id. Graph and prices use this — the only identifier."
           },
           "kind": {
             "$ref": "kinds.schema.json#/definitions/service_kind",
@@ -86,6 +86,22 @@
               "pattern": "^[a-z_]+$"
             },
             "description": "Service IDs this service can be combined with in a single order. Source of truth for multi-select; consumers must not invent exclusivity heuristics — declare edges here when variants are mutually exclusive."
+          },
+          "effective_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "First provider date this service is live. Omit when the service has no start bound."
+          },
+          "effective_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "First provider date this service is no longer live. Omit or null when the service stays open."
           }
         },
         "additionalProperties": false

@@ -649,6 +649,32 @@ class TestProductsIndemnityAndFeatures:
             assert validate_delivery() == 1
         assert "identical resolution fingerprint" in capsys.readouterr().out
 
+    def test_twin_different_weight_tiers_passes(self, tmp_path) -> None:
+        delivery = [{"zones": ["domestic"], "span": "within", "days_max": 3}]
+        _write_laposte_bundle(
+            tmp_path,
+            products=[
+                {
+                    "id": "prod_a",
+                    "zones": ["domestic"],
+                    "tracking": "optional",
+                    "delivery": delivery,
+                },
+                {
+                    "id": "prod_b",
+                    "zones": ["domestic"],
+                    "tracking": "optional",
+                    "delivery": delivery,
+                },
+            ],
+            graph_products={
+                "prod_a": {"zones": ["domestic"], "weight_tiers": ["W0020"]},
+                "prod_b": {"zones": ["domestic"], "weight_tiers": ["W0020", "W0050"]},
+            },
+        )
+        with patch.object(data_files, "_get_project_root", return_value=tmp_path):
+            assert validate_delivery() == 0
+
     def test_included_features_not_array(self, tmp_path, capsys) -> None:
         _write_laposte_bundle(
             tmp_path,

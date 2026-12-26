@@ -80,7 +80,11 @@ def _delivery_zone_signature(product: dict[str, Any], zone: str) -> tuple[Any, .
     return None
 
 
-def _resolution_fingerprint(product: dict[str, Any], zone: str) -> tuple[Any, ...]:
+def _resolution_fingerprint(
+    product: dict[str, Any],
+    zone: str,
+    weight_tiers: frozenset[str],
+) -> tuple[Any, ...]:
     indemnity = product.get("indemnity")
     tier: str | None = None
     if isinstance(indemnity, dict) and isinstance(indemnity.get("tier"), str):
@@ -101,6 +105,9 @@ def _resolution_fingerprint(product: dict[str, Any], zone: str) -> tuple[Any, ..
         features_key,
         product.get("tracking"),
         envelope_key,
+        product.get("effective_from"),
+        product.get("effective_to"),
+        weight_tiers,
     )
 
 
@@ -360,7 +367,14 @@ def _validate_twin_disambiguation(
         fingerprints: dict[tuple[Any, ...], list[str]] = {}
         for pid in unique_ids:
             product = products_by_id[pid]
-            fp = _resolution_fingerprint(product, zone)
+            edge = graph_edges.get(pid) or {}
+            tiers_raw = edge.get("weight_tiers")
+            weight_tiers = (
+                frozenset(str(item) for item in tiers_raw if isinstance(item, str))
+                if isinstance(tiers_raw, list)
+                else frozenset()
+            )
+            fp = _resolution_fingerprint(product, zone, weight_tiers)
             fingerprints.setdefault(fp, []).append(pid)
         for fp, pids in fingerprints.items():
             if len(pids) < 2:
@@ -368,7 +382,7 @@ def _validate_twin_disambiguation(
             errors.append(
                 f"providers/{provider}: products {pids} share "
                 f"zone={zone!r}, weight_tier={tier!r} and identical resolution fingerprint "
-                f"{fp!r}; distinguish via envelope_ids, delivery[], indemnity.tier, included_features, or tracking"
+                f"{fp!r}; distinguish via envelope_ids, delivery[], indemnity.tier, included_features, tracking, dates, or weight tiers"
             )
 
 

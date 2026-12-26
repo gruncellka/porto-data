@@ -73,6 +73,7 @@ class TestCLIValidateCommands:
             (["validate", "--type", "schema"], "Validating JSON schemas"),
             (["validate", "--type", "mappings"], "Validating mappings"),
             (["validate", "--type", "graph"], "Validating graph.json"),
+            (["validate", "--type", "periods"], "periods"),
             (
                 ["validate", "--type", "graph", "--analyze"],
                 "COMPREHENSIVE GRAPH.JSON ANALYSIS",
@@ -122,6 +123,14 @@ class TestCLICommandFunctions:
     def test_validate_all_function(self):
         """Test validate_all function directly."""
         result = validate_all()
+        assert result in (0, 1)
+        assert isinstance(result, int)
+
+    def test_validate_periods_cmd_function(self):
+        """Test validate_periods_cmd function directly."""
+        from cli.commands.validate import validate_periods_cmd
+
+        result = validate_periods_cmd()
         assert result in (0, 1)
         assert isinstance(result, int)
 
@@ -195,6 +204,16 @@ class TestCLICommandFunctions:
         monkeypatch.setattr("cli.commands.validate.validate_addresses_cmd", lambda: 0)
         monkeypatch.setattr("cli.commands.validate.validate_kinds", lambda: 0)
         monkeypatch.setattr("cli.commands.validate.validate_delivery_cmd", lambda: 1)
+        assert validate_all() == 1
+
+    def test_validate_all_stops_on_graph_failure(self, monkeypatch):
+        monkeypatch.setattr("cli.commands.validate.validate_schema", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_mappings", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_markets_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_addresses_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_kinds", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_delivery_cmd", lambda: 0)
+        monkeypatch.setattr("cli.commands.validate.validate_graph", lambda analyze=False: 1)
         assert validate_all() == 1
 
     def test_validate_mappings_delegate(self, monkeypatch):

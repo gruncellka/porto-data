@@ -22,7 +22,6 @@
     },
     "unit": {
       "type": "object",
-      "description": "Product-level units: weight only. Envelope formats: envelope_ids reference formats/envelopes.json; print layout via formats/layouts.json by jurisdiction.",
       "required": [
         "weight"
       ],
@@ -96,26 +95,19 @@
             },
             "description": "Zones where this product is available (must align with graph.edges.products for this product_id)"
           },
-          "weight_tier": {
-            "type": "string",
-            "pattern": "^W[0-9]+$",
-            "description": "Optional single weight tier id when the product maps to one step; full matrix is graph.edges + weights + prices."
-          },
           "effective_from": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date",
-            "description": "Catalog baseline for this product row (e.g. 2026-01-01); not a claim about carrier real-world introduction."
+            "format": "date"
           },
           "effective_to": {
             "type": [
               "string",
               "null"
             ],
-            "format": "date",
-            "description": "Null while modeled; set when the product row is retired in the bundle."
+            "format": "date"
           },
           "mark_type": {
             "type": "string",

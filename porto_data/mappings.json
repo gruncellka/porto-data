@@ -51,7 +51,6 @@
       },
       "swisspost": {
         "schemas/marks.schema.json": "providers/swisspost/marks.json",
-        "schemas/rules.schema.json": "providers/swisspost/rules.json",
         "schemas/products.schema.json": "providers/swisspost/products.json",
         "schemas/features.schema.json": "providers/swisspost/features.json",
         "schemas/services.schema.json": "providers/swisspost/services.json",

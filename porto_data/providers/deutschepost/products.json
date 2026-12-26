@@ -19,7 +19,6 @@
         "zone_2_europe",
         "world"
       ],
-      "weight_tier": "W0020",
       "effective_from": "2026-01-01",
       "effective_to": null,
       "mark_type": "stamp",
@@ -58,7 +57,6 @@
         "zone_2_europe",
         "world"
       ],
-      "weight_tier": "W0050",
       "effective_from": "2026-01-01",
       "effective_to": null,
       "mark_type": "stamp",
@@ -84,12 +82,43 @@
       ]
     },
     {
+      "id": "midibrief",
+      "name": "Midibrief",
+      "label": "Midi Letter",
+      "envelope_ids": [
+        "C5",
+        "C4",
+        "B4"
+      ],
+      "zones": [
+        "zone_1_eu",
+        "zone_2_europe",
+        "world"
+      ],
+      "effective_from": "2027-01-01",
+      "effective_to": null,
+      "mark_type": "stamp",
+      "tracking": "optional",
+      "delivery": [
+        {
+          "zones": [
+            "zone_1_eu",
+            "zone_2_europe",
+            "world"
+          ],
+          "span": "within",
+          "days_max": 12
+        }
+      ]
+    },
+    {
       "id": "grossbrief",
       "name": "Großbrief",
       "label": "Large Letter",
       "envelope_ids": [
         "C5",
-        "C4"
+        "C4",
+        "B4"
       ],
       "zones": [
         "domestic",
@@ -97,7 +126,6 @@
         "zone_2_europe",
         "world"
       ],
-      "weight_tier": "W0500",
       "effective_from": "2026-01-01",
       "effective_to": null,
       "mark_type": "stamp",
@@ -137,7 +165,6 @@
         "zone_2_europe",
         "world"
       ],
-      "weight_tier": "W1000",
       "effective_from": "2026-01-01",
       "effective_to": null,
       "mark_type": "stamp",
@@ -176,9 +203,8 @@
         "zone_2_europe",
         "world"
       ],
-      "weight_tier": "W2000",
       "effective_from": "2026-01-01",
-      "effective_to": null,
+      "effective_to": "2027-01-01",
       "mark_type": "stamp",
       "tracking": "optional",
       "delivery": [

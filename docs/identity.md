@@ -31,7 +31,7 @@ Catalog contracts stay in this file. Do not document implementor class or method
 | **`provider`** | Porto registry + **`providers/<id>/` path** | `deutschepost` | bundle layout, registry | in-file repeat on path-scoped JSON |
 | **`label` / `name`** | Display / legal | `"Deutsche Post"`, `"Deutsche Post AG"` | UI, docs | resolution |
 | **`country`** | Registry → markets | `DE`, `FR`, `UA`, `CH` | VAT, currency, layouts | product id |
-| **`id`** (product/service/feature) | Porto catalog | `standardbrief`, `einschreiben` | **graph, prices, rules, pins** | — |
+| **`id`** (product/service/feature) | Porto catalog | `standardbrief`, `einschreiben` | **graph, prices, pins** | — |
 | **`name`** | Provider original | `Standardbrief`, `Einschreiben` | display | resolution key |
 | **`label`** | Porto English | `Standard Letter` | UI, docs | resolution key |
 | **`kind`** (service/feature) | Porto enum | `registered`, `tracking` | **cross-provider intent** | graph, prices |
@@ -98,7 +98,6 @@ products.json
   id ─────────────────────────────► graph.edges.products[id]
   id ─────────────────────────────► prices/products.json product_id
   zones[] ────────────────────────► zones.json (subset)
-  weight_tier? (optional) ──────► hint only (Deutsche Post); resolve weight via weights.json + graph
   envelope_ids[] ─────────────────► formats/envelopes.json
   mark_type ──────────────────────► marks.profiles[].type (must match)
   delivery[] (zones, span, days) ─► operator SLA per zone group

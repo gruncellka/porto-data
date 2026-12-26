@@ -82,7 +82,7 @@ def _render_mapping_doc(providers_data: dict[str, dict[str, list[tuple[str, str]
         "Generated from live bundle data. Normative enum: "
         "`porto_data/schemas/kinds.schema.json`. Policy: [id.md](id.md).",
         "",
-        "Identity is always concrete **`id`**. Graph, prices, and rules use **`id`**. "
+        "Identity is always concrete **`id`**. Graph and prices use **`id`**. "
         "`kind` on services and features is cross-provider grouping only. Products have no kind.",
         "",
     ]
