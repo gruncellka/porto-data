@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-26
+
 ### Added
 
 - 2027 successor prices for Deutsche Post, La Poste, and Swiss Post, including midibrief and Großbrief `W1000`. Ukrposhta retail prices stay open.
