@@ -9,16 +9,17 @@ Supported providers: **Deutsche Post**, **Ukrposhta**, **La Poste**, **Swiss Pos
 
 ## Tariff cycles
 
-`effective_from` is included. `effective_to` is the first date the row is gone. A null `effective_to` stays open. The provider date selects the row.
+Dates follow the provider zone. `From` is inclusive. `Until` is exclusive. `Open` means the row has no end date.
 
-| Provider | Zone | Current effective dates | Next confirmed change | Mark purchase |
+| Provider | Zone | From | Until | Purchase |
 | --- | --- | --- | --- | --- |
-| deutschepost | Europe/Berlin | 2026-01-01 to 2027-01-01 | 2027-01-01, provisional approval | Internetmarke |
-| laposte | Europe/Paris | 2026-01-01 to 2027-01-01 | 2027-01-01 | none |
-| swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01 | 2027-01-01, prices and midi letters | none |
-| ukrposhta | Europe/Kyiv | domestic 2026-01-01, open; international 2026-04-01, open | none | none |
+| 🇩🇪 Deutsche Post | Europe/Berlin | 2026-01-01 | 2027-01-01 | Internetmarke |
+| 🇺🇦 Ukrposhta domestic | Europe/Kyiv | 2026-01-01 | Open | none |
+| 🇺🇦 Ukrposhta international | Europe/Kyiv | 2026-04-01 | Open | none |
+| 🇫🇷 La Poste | Europe/Paris | 2026-01-01 | 2027-01-01 | none |
+| 🇨🇭 Swiss Post | Europe/Zurich | 2026-01-01 | 2027-01-01 | none |
 
-Only Deutsche Post has integrated mark purchase. La Poste, Swiss Post, and Ukrposhta do not.
+Deutsche Post 2027 approval is provisional. Swiss Post 2027 adds midi letters. Only Deutsche Post has integrated mark purchase.
 
 Shared **[policy](docs/policy.md)** and **[formats](docs/formats.md)** live at the bundle root; each provider’s catalog lives under **`providers/<id>/`** (products, services, prices, zones, weights, features, **`graph.json`**).
 
@@ -64,7 +65,7 @@ Deutsche Post — abbreviated from live catalog files:
     {
       "amount": 95,
       "effective_from": "2026-01-01",
-      "effective_to": null
+      "effective_to": "2027-01-01"
     }
   ]
 }

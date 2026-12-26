@@ -7,9 +7,9 @@ Date intervals: [README.md](../README.md) § Tariff cycles.
 | Provider | Zone | Cycle |
 | --- | --- | --- |
 | deutschepost | Europe/Berlin | 2026-01-01 to 2027-01-01, then the provisionally approved 2027 grid. Mark purchase: Internetmarke. |
+| ukrposhta | Europe/Kyiv | Domestic from 2026-01-01, international from 2026-04-01, both open. The 2027 ceiling is not a retail price. Mark purchase: none. |
 | laposte | Europe/Paris | 2026-01-01 to 2027-01-01, then the published 2027 grid. Mark purchase: none. |
 | swisspost | Europe/Zurich | 2026-01-01 to 2027-01-01, then 2027 prices and midi letters. Mark purchase: none. |
-| ukrposhta | Europe/Kyiv | Domestic from 2026-01-01, international from 2026-04-01, both open. The 2027 ceiling is not a retail price. Mark purchase: none. |
 
 **Provider notes:** [deutschepost.md](providers/deutschepost.md) · [ukrposhta.md](providers/ukrposhta.md) · [laposte.md](providers/laposte.md) · [swisspost.md](providers/swisspost.md)
 
